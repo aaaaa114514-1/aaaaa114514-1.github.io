@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-08-13T14:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-16T14:07:38.630Z">
+<meta property="article:modified_time" content="2026-11-29T07:15:15.989Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-08-16 22:07:38</span>
-            <span class="mobile">2026-08-16 22:07:38</span>
+            <span class="desktop">2026-11-29 15:15:15</span>
+            <span class="mobile">2026-11-29 15:15:15</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -777,7 +777,7 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>9 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>10 分钟</span>
         </span>
     
     
@@ -820,7 +820,7 @@ mjx-container[display="true"] + br {
 <hr>
 <h2 id="汇编-Assembly"><a href="#汇编-Assembly" class="headerlink" title="汇编 Assembly"></a>汇编 Assembly</h2><p>汇编过程是由汇编器 Assembler 完成的，它把由编译器生成的汇编代码汇编成二进制代码——这个过程的重点部分，我们已经在前两章中讨论过了，在此概括、补充一下完整过程：</p>
 <p>第一步，根据含有伪指令的汇编代码来组织代码和数据，如将伪指令替换为标准指令、确定代码段、数据段的位置，声明全局符号等；第二步，汇编器将处理后的标准指令转换成二进制01串，生成机器语言；第三步，汇编器将生成的机器语言、信息表等打包为目标对象文件 <code>.o</code>，供后续链接器使用。</p>
-<h3 id="大端序-小端序"><a href="#大端序-小端序" class="headerlink" title="大端序 / 小端序"></a>大端序 / 小端序</h3><p>除了前面涉及的 RISC-V 代码翻译问题外，这里需要额外补充的是关于大端序/小端序的内容。所谓大端序/小端序 Big/Little Endian，就是缓冲区、内存、硬盘等存储容器中字节的存放/读取顺序。不难看出，这个顺序对于读取一段数据或代码来说至关重要。其中，小端序指的是最低位在最右侧的写法，大端序指的是最低位在最左侧的写法。RISC-V 使用的是小端序。比如，对于 <code>0x12345678</code> 这样一段十六进制数据，不同方式的存储如下：</p>
+<h3 id="大端序-小端序"><a href="#大端序-小端序" class="headerlink" title="大端序 / 小端序"></a>大端序 / 小端序</h3><p>除了前面涉及的 RISC-V 代码翻译问题外，这里需要额外补充的是关于大端序/小端序的内容。所谓大端序/小端序 Big/Little Endian，就是缓冲区、内存、硬盘等存储容器中字节的存放/读取顺序。不难看出，这个顺序对于读取一段数据或代码来说至关重要。其中，小端序指的是在低地址处存放最低有效字节，大端序指的是在低地址处存放最高有效字节。RISC-V 使用的是小端序。比如，对于 <code>0x12345678</code> 这样一段十六进制数据，不同方式的存储如下：</p>
 <table>
 <thead>
 <tr>
@@ -893,7 +893,7 @@ mjx-container[display="true"] + br {
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-08-16 22:07:38
+                    :</strong> 2026-11-29 15:15:15
             </li>
         
         <li>
