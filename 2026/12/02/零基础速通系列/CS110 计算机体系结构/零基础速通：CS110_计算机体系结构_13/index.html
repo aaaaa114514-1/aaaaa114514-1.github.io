@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-02T05:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T02:31:28.875Z">
+<meta property="article:modified_time" content="2026-12-05T09:50:07.964Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">52</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">53</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 10:31:28</span>
-            <span class="mobile">2026-12-05 10:31:28</span>
+            <span class="desktop">2026-12-05 17:50:07</span>
+            <span class="mobile">2026-12-05 17:50:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -772,12 +772,12 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>4.6k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>4.5k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>16 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>15 分钟</span>
         </span>
     
     
@@ -796,8 +796,8 @@ mjx-container[display="true"] + br {
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>在前面的章节中，我们使用流水线、多发射和缓存，让 CPU 尽量少等待、多做一些有效工作。但是，如果我们希望继续提高性能，除了把一个任务执行得更快，也可以尝试把工作分给更多硬件，同时处理。</p>
-<p>听起来很合理：一个人做需要 10 分钟，十个人一起做，是不是就只需要 1 分钟？如果任务是给十间独立的教室打扫卫生，或许可以；如果任务是按照步骤做一道菜，最后的装盘必须等前面炒完，显然就没有这么简单了。这一章我们先讨论并行能够带来多大加速，再介绍让一条指令处理多个数据的 SIMD。</p>
+			<p>前面几章一直在改进一个核心的执行效率。接下来，我们试着让更多硬件一起计算：多放几个执行单元，或者让几个核心共同处理一个任务。</p>
+<p>不过，硬件数量翻倍，程序就一定快一倍吗？我们先用阿姆达尔定律算一算，再介绍 SIMD，看看一条指令怎样同时处理多个数据。</p>
 <hr>
 <h2 id="并行-Parallelism"><a href="#并行-Parallelism" class="headerlink" title="并行 Parallelism"></a>并行 Parallelism</h2><h3 id="在哪个层次同时工作？"><a href="#在哪个层次同时工作？" class="headerlink" title="在哪个层次同时工作？"></a>在哪个层次同时工作？</h3><p>并行并不只发生在多核 CPU 中。从一个核心内部，到整台计算机，再到由很多计算机组成的数据中心，都可以找到同时处理工作的机会：</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-12_09-01-29.png" alt="Snipaste_2026-05-12_09-01-29"></p>
@@ -870,11 +870,11 @@ Speedup_{max} = \frac{1}{1-F}
 <blockquote>
 <p>反过来，如果想获得 10 倍整体加速，并且假设可改进部分能够无限加速，那么至少需要有 90% 的原执行时间属于这一部分。即使恰好达到 90%，10 倍也只是极限；有限的局部加速还达不到它。</p>
 </blockquote>
-<p>实际并行还需要额外考虑任务分配、同步、数据通信等时间。如果这些开销合计为 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="7.873ex" height="1.889ex" role="img" focusable="false" viewBox="0 -677 3479.9 834.8"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="T_{overhead}"><g data-mml-node="msub" data-latex="T_{overhead}"><g data-mml-node="mi" data-latex="T"><path data-c="1D447" d="M344 631C344 628 343 621 340 611L208 83C204 68 200 59 197 55C188 44 154 39 94 39C63 39 49 42 49 16C49 5 56 0 69 0C120 0 192 4 235 3L317 2C331 2 386 0 403 0C420 0 428 8 428 24C428 34 416 39 391 39C339 39 309 41 300 46C297 48 295 52 295 58L430 603C433 617 436 626 439 629C443 635 467 638 511 638C566 638 604 634 623 625C642 616 652 595 652 561C652 543 649 517 644 483C642 475 641 469 641 464C641 453 646 447 657 447C666 447 672 456 675 473L702 645C703 650 704 656 704 662C704 672 694 677 673 677L125 677C99 677 97 674 89 655L30 481C27 472 25 466 24 462C24 452 29 447 40 447C48 447 55 455 60 470C85 543 110 588 133 607C159 628 209 638 282 638L321 638C332 638 344 639 344 631Z"></path></g><g data-mml-node="TeXAtom" transform="translate(617,-150) scale(0.707)" data-latex="{o v e r h e a d}" data-mjx-texclass="ORD"><g data-mml-node="mi" data-latex="o"><path data-c="1D45C" d="M308 442C239 442 176 412 122 353C68 294 41 229 41 159C41 63 106-11 202-11C272-11 334 19 388 78C442 137 469 201 469 272C469 369 405 442 308 442M389 310C389 287 384 255 374 213C353 130 319 73 272 42C248 26 225 18 203 18C149 18 121 65 121 122C121 180 155 288 178 324C216 383 259 413 307 413C361 413 389 367 389 310Z"></path></g><g data-mml-node="mi" data-latex="v" transform="translate(485,0)"><path data-c="1D463" d="M369 391C369 383 378 370 394 350C410 330 418 307 418 281C418 252 404 203 375 134C354 86 306 18 247 18C201 18 178 45 178 100C178 139 197 208 235 307C243 328 247 345 247 357C247 407 213 442 163 442C119 442 84 417 59 367C39 326 29 300 29 287C29 278 34 273 45 273C58 273 60 279 64 293C87 373 119 413 160 413C173 413 180 404 180 385C180 369 175 347 164 318C127 219 108 152 108 115C108 64 125 29 159 10C186-4 214-11 243-11C332-11 394 85 420 162C452 256 468 325 468 369C468 418 452 442 421 442C396 442 369 416 369 391Z"></path></g><g data-mml-node="mi" data-latex="e" transform="translate(970,0)"><path data-c="1D452" d="M124 129C124 153 129 186 139 227L188 227C253 227 303 235 339 250C372 264 394 284 405 309C412 326 415 342 415 355C415 410 363 442 307 442C268 442 229 432 190 412C113 372 46 281 46 171C46 69 105-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 124 72 124 129M375 355C375 289 311 256 182 256L147 256C166 322 194 366 232 387C262 404 287 413 307 413C343 413 375 391 375 355Z"></path></g><g data-mml-node="mi" data-latex="r" transform="translate(1436,0)"><path data-c="1D45F" d="M436 374C436 416 395 442 351 442C302 442 261 419 227 372C217 411 183 442 136 442C95 442 65 410 44 345C34 312 29 293 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C150 413 159 399 159 371C159 358 154 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 110-11C130-11 143-1 150 19L169 91C180 134 187 162 190 175L221 303C223 311 231 324 244 343C271 381 302 413 351 413C363 413 373 411 382 406C352 397 337 378 337 351C337 325 351 312 378 312C411 312 436 341 436 374Z"></path></g><g data-mml-node="mi" data-latex="h" transform="translate(1887,0)"><path data-c="210E" d="M512 138C489 59 457 19 415 19C402 19 395 28 395 47C395 62 401 85 413 116C453 223 473 296 473 335C473 406 427 445 356 445C303 445 257 423 218 380L291 679C289 688 287 694 274 694C241 694 168 685 155 684C140 682 132 675 132 660C132 650 141 645 159 645C180 645 203 646 205 632L59 43C56 32 55 25 55 21C55 0 66-11 87-11C107-11 121-1 128 18L168 182C180 231 189 268 196 293C199 300 207 314 220 334C256 388 300 415 353 415C386 415 402 393 402 350C402 309 382 236 342 130C333 107 329 89 329 74C329 26 365-11 413-11C457-11 492 14 517 65C536 105 546 132 546 145C546 154 541 159 530 159C527 159 512 150 512 138Z"></path></g><g data-mml-node="mi" data-latex="e" transform="translate(2463,0)"><path data-c="1D452" d="M124 129C124 153 129 186 139 227L188 227C253 227 303 235 339 250C372 264 394 284 405 309C412 326 415 342 415 355C415 410 363 442 307 442C268 442 229 432 190 412C113 372 46 281 46 171C46 69 105-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 124 72 124 129M375 355C375 289 311 256 182 256L147 256C166 322 194 366 232 387C262 404 287 413 307 413C343 413 375 391 375 355Z"></path></g><g data-mml-node="mi" data-latex="a" transform="translate(2929,0)"><path data-c="1D44E" d="M498 144C498 153 493 158 482 158C474 158 468 151 465 137C445 58 421 18 394 18C377 18 368 32 368 60C368 73 372 97 381 132L438 357C443 376 445 387 445 392C445 412 434 422 412 422C391 422 377 410 370 387C349 424 319 442 281 442C216 442 159 409 109 343C63 281 40 217 40 150C40 63 91-11 175-11C218-11 260 12 300 58C311 20 345-11 392-11C461-11 482 70 498 144M341 374C350 353 355 339 355 330C355 326 354 321 353 314L304 122C301 111 294 99 285 87C248 41 212 18 177 18C138 18 118 48 118 107C118 131 124 167 136 215C157 300 187 357 224 388C244 405 263 413 282 413C309 413 329 400 341 374Z"></path></g><g data-mml-node="mi" data-latex="d" transform="translate(3458,0)"><path data-c="1D451" d="M429 632L370 389C349 426 320 445 281 445C216 445 159 412 109 345C63 283 40 218 40 151C40 63 91-11 175-11C218-11 260 12 300 59C311 21 345-11 392-11C461-11 483 71 498 145C498 154 493 159 483 159C474 159 468 152 465 138C445 59 421 19 394 19C377 19 368 33 368 60C368 75 370 91 374 107L516 679L516 683C513 690 507 694 499 694C476 694 434 690 374 683C363 682 357 674 357 660C357 650 366 645 384 645C403 645 429 646 429 632M341 376C351 355 356 341 356 332C355 328 354 323 353 316L304 122C301 111 294 99 285 87C248 42 212 19 177 19C138 19 118 49 118 108C118 132 124 168 136 216C157 301 187 359 224 390C244 407 263 415 282 415C309 415 329 402 341 376Z"></path></g></g></g></g></g></svg></mjx-container>，则可以在新执行时间中再加上这一项。因此，对于小任务，创建更多线程反而可能更慢：节省的计算时间还不够支付分工成本。</p>
+<p>并行执行还需要分配任务、同步线程和传递数据。若这些开销合计为 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.357ex;" xmlns="http://www.w3.org/2000/svg" width="7.873ex" height="1.889ex" role="img" focusable="false" viewBox="0 -677 3479.9 834.8"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="T_{overhead}"><g data-mml-node="msub" data-latex="T_{overhead}"><g data-mml-node="mi" data-latex="T"><path data-c="1D447" d="M344 631C344 628 343 621 340 611L208 83C204 68 200 59 197 55C188 44 154 39 94 39C63 39 49 42 49 16C49 5 56 0 69 0C120 0 192 4 235 3L317 2C331 2 386 0 403 0C420 0 428 8 428 24C428 34 416 39 391 39C339 39 309 41 300 46C297 48 295 52 295 58L430 603C433 617 436 626 439 629C443 635 467 638 511 638C566 638 604 634 623 625C642 616 652 595 652 561C652 543 649 517 644 483C642 475 641 469 641 464C641 453 646 447 657 447C666 447 672 456 675 473L702 645C703 650 704 656 704 662C704 672 694 677 673 677L125 677C99 677 97 674 89 655L30 481C27 472 25 466 24 462C24 452 29 447 40 447C48 447 55 455 60 470C85 543 110 588 133 607C159 628 209 638 282 638L321 638C332 638 344 639 344 631Z"></path></g><g data-mml-node="TeXAtom" transform="translate(617,-150) scale(0.707)" data-latex="{o v e r h e a d}" data-mjx-texclass="ORD"><g data-mml-node="mi" data-latex="o"><path data-c="1D45C" d="M308 442C239 442 176 412 122 353C68 294 41 229 41 159C41 63 106-11 202-11C272-11 334 19 388 78C442 137 469 201 469 272C469 369 405 442 308 442M389 310C389 287 384 255 374 213C353 130 319 73 272 42C248 26 225 18 203 18C149 18 121 65 121 122C121 180 155 288 178 324C216 383 259 413 307 413C361 413 389 367 389 310Z"></path></g><g data-mml-node="mi" data-latex="v" transform="translate(485,0)"><path data-c="1D463" d="M369 391C369 383 378 370 394 350C410 330 418 307 418 281C418 252 404 203 375 134C354 86 306 18 247 18C201 18 178 45 178 100C178 139 197 208 235 307C243 328 247 345 247 357C247 407 213 442 163 442C119 442 84 417 59 367C39 326 29 300 29 287C29 278 34 273 45 273C58 273 60 279 64 293C87 373 119 413 160 413C173 413 180 404 180 385C180 369 175 347 164 318C127 219 108 152 108 115C108 64 125 29 159 10C186-4 214-11 243-11C332-11 394 85 420 162C452 256 468 325 468 369C468 418 452 442 421 442C396 442 369 416 369 391Z"></path></g><g data-mml-node="mi" data-latex="e" transform="translate(970,0)"><path data-c="1D452" d="M124 129C124 153 129 186 139 227L188 227C253 227 303 235 339 250C372 264 394 284 405 309C412 326 415 342 415 355C415 410 363 442 307 442C268 442 229 432 190 412C113 372 46 281 46 171C46 69 105-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 124 72 124 129M375 355C375 289 311 256 182 256L147 256C166 322 194 366 232 387C262 404 287 413 307 413C343 413 375 391 375 355Z"></path></g><g data-mml-node="mi" data-latex="r" transform="translate(1436,0)"><path data-c="1D45F" d="M436 374C436 416 395 442 351 442C302 442 261 419 227 372C217 411 183 442 136 442C95 442 65 410 44 345C34 312 29 293 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C150 413 159 399 159 371C159 358 154 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 110-11C130-11 143-1 150 19L169 91C180 134 187 162 190 175L221 303C223 311 231 324 244 343C271 381 302 413 351 413C363 413 373 411 382 406C352 397 337 378 337 351C337 325 351 312 378 312C411 312 436 341 436 374Z"></path></g><g data-mml-node="mi" data-latex="h" transform="translate(1887,0)"><path data-c="210E" d="M512 138C489 59 457 19 415 19C402 19 395 28 395 47C395 62 401 85 413 116C453 223 473 296 473 335C473 406 427 445 356 445C303 445 257 423 218 380L291 679C289 688 287 694 274 694C241 694 168 685 155 684C140 682 132 675 132 660C132 650 141 645 159 645C180 645 203 646 205 632L59 43C56 32 55 25 55 21C55 0 66-11 87-11C107-11 121-1 128 18L168 182C180 231 189 268 196 293C199 300 207 314 220 334C256 388 300 415 353 415C386 415 402 393 402 350C402 309 382 236 342 130C333 107 329 89 329 74C329 26 365-11 413-11C457-11 492 14 517 65C536 105 546 132 546 145C546 154 541 159 530 159C527 159 512 150 512 138Z"></path></g><g data-mml-node="mi" data-latex="e" transform="translate(2463,0)"><path data-c="1D452" d="M124 129C124 153 129 186 139 227L188 227C253 227 303 235 339 250C372 264 394 284 405 309C412 326 415 342 415 355C415 410 363 442 307 442C268 442 229 432 190 412C113 372 46 281 46 171C46 69 105-11 204-11C257-11 304 2 345 27C379 48 404 69 420 90C427 99 430 106 430 109C430 120 425 126 414 126C409 126 404 122 398 114C365 70 324 42 277 30C246 22 223 18 206 18C149 18 124 72 124 129M375 355C375 289 311 256 182 256L147 256C166 322 194 366 232 387C262 404 287 413 307 413C343 413 375 391 375 355Z"></path></g><g data-mml-node="mi" data-latex="a" transform="translate(2929,0)"><path data-c="1D44E" d="M498 144C498 153 493 158 482 158C474 158 468 151 465 137C445 58 421 18 394 18C377 18 368 32 368 60C368 73 372 97 381 132L438 357C443 376 445 387 445 392C445 412 434 422 412 422C391 422 377 410 370 387C349 424 319 442 281 442C216 442 159 409 109 343C63 281 40 217 40 150C40 63 91-11 175-11C218-11 260 12 300 58C311 20 345-11 392-11C461-11 482 70 498 144M341 374C350 353 355 339 355 330C355 326 354 321 353 314L304 122C301 111 294 99 285 87C248 41 212 18 177 18C138 18 118 48 118 107C118 131 124 167 136 215C157 300 187 357 224 388C244 405 263 413 282 413C309 413 329 400 341 374Z"></path></g><g data-mml-node="mi" data-latex="d" transform="translate(3458,0)"><path data-c="1D451" d="M429 632L370 389C349 426 320 445 281 445C216 445 159 412 109 345C63 283 40 218 40 151C40 63 91-11 175-11C218-11 260 12 300 59C311 21 345-11 392-11C461-11 483 71 498 145C498 154 493 159 483 159C474 159 468 152 465 138C445 59 421 19 394 19C377 19 368 33 368 60C368 75 370 91 374 107L516 679L516 683C513 690 507 694 499 694C476 694 434 690 374 683C363 682 357 674 357 660C357 650 366 645 384 645C403 645 429 646 429 632M341 376C351 355 356 341 356 332C355 328 354 323 353 316L304 122C301 111 294 99 285 87C248 42 212 19 177 19C138 19 118 49 118 108C118 132 124 168 136 216C157 301 187 359 224 390C244 407 263 415 282 415C309 415 329 402 341 376Z"></path></g></g></g></g></g></svg></mjx-container>，新的执行时间中就要再加上这一项。任务较小时，这些额外开销可能超过节省的计算时间，导致并行版本更慢。</p>
 <h3 id="强扩展与弱扩展"><a href="#强扩展与弱扩展" class="headerlink" title="强扩展与弱扩展"></a>强扩展与弱扩展</h3><p>阿姆达尔定律前面讨论的是固定的一份工作。如果硬件增加的同时，问题规模也跟着增加，就需要另一种观察方式。</p>
 <p><strong>强扩展性 Strong Scaling</strong>：保持总问题规模不变，增加处理资源，观察完成同一个任务的时间能缩短多少。比如一直处理同一张图片，从 1 个核心增加到 2 个、4 个核心。</p>
 <p><strong>弱扩展性 Weak Scaling</strong>：随着处理资源增加，相应增加总工作量，使每个处理资源承担的工作量大致不变，观察运行时间能否维持稳定。比如 1 个核心处理一百万个元素，4 个核心处理四百万个元素。</p>
-<p>强扩展关注固定问题的执行时间，弱扩展关注增加资源后能处理多大的问题。评价扩展性时，先明确问题规模怎样变化，才能解释测得的收益。</p>
+<p>做这类比较时，先看看题目有没有把任务也变大：同一张图片处理得更快，是强扩展；核心变多以后，能在差不多的时间里处理更多数据，是弱扩展。</p>
 <hr>
 <h2 id="费林分类法-Flynn’s-Taxonomy"><a href="#费林分类法-Flynn’s-Taxonomy" class="headerlink" title="费林分类法 Flynn’s Taxonomy"></a>费林分类法 Flynn’s Taxonomy</h2><p>我们还可以从指令流和数据流的数量来区分不同的计算方式：</p>
 <table>
@@ -906,7 +906,7 @@ Speedup_{max} = \frac{1}{1-F}
 <td align="left">多个执行单元推进各自的指令流，处理各自的数据</td>
 </tr>
 </tbody></table>
-<p>这里的“指令流”是指一串由同一执行上下文推进的指令。例如，标量核心使用流水线时，多条指令虽然处于不同阶段，仍属于同一条指令流；多发射也可以在这一条流中选择指令执行。</p>
+<p>这里的“指令流”，可以理解为沿着一个 PC 执行下去的一串指令。比如前面做的流水线，虽然同时有多条指令在执行，它们仍属于同一串程序；多发射也可以从这一串指令中选择多个操作。</p>
 <p>而多核运行多个线程时，各个核心可以处于不同的程序位置，执行不同指令，这是理解 MIMD 的一个常见例子。本章重点介绍 SIMD：不要求多个独立线程，而是让同一条操作同时作用于一组数据。</p>
 <hr>
 <h2 id="单指令多数据-SIMD"><a href="#单指令多数据-SIMD" class="headerlink" title="单指令多数据 SIMD"></a>单指令多数据 SIMD</h2><h3 id="把多个数据装进一个寄存器"><a href="#把多个数据装进一个寄存器" class="headerlink" title="把多个数据装进一个寄存器"></a>把多个数据装进一个寄存器</h3><p>考虑给一个浮点数组的每个元素开平方。标量做法是一次读一个元素、计算一次、写回一次；SIMD 可以一次装入多个元素，用一条向量运算指令计算多个结果，再一起写回：</p>
@@ -918,7 +918,7 @@ Speedup_{max} = \frac{1}{1-F}
 <p>这条指令分别对四个位置的元素开方，每个通道产生自己的结果。打包整数加法也按元素宽度分别计算，进位在各自元素范围内处理。</p>
 <p>这种把多个较小的数据放进较宽寄存器的方式称为<strong>打包 Packing</strong>。早期 MMX 使用 64 位寄存器，SSE 使用 128 位 XMM 寄存器，后续 AVX 提供更宽的向量操作。选择这些指令时，需要确认目标处理器与运行环境支持相应的扩展。</p>
 <h3 id="指令名里的-Packed-与-Scalar"><a href="#指令名里的-Packed-与-Scalar" class="headerlink" title="指令名里的 Packed 与 Scalar"></a>指令名里的 Packed 与 Scalar</h3><p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-12_09-53-11.png" alt="Snipaste_2026-05-12_09-53-11"></p>
-<p>上图列出了一些 SSE/SSE2 浮点指令。读者暂时不需要背下整张表，可以先看几个后缀：</p>
+<p>上图的指令名看起来很长，不过不少名字只是操作名加上后缀。先看懂下面四种后缀，就能读出它在处理哪类数据：</p>
 <ul>
 <li><code>PS</code>：Packed Single，多个单精度浮点元素。</li>
 <li><code>PD</code>：Packed Double，多个双精度浮点元素。</li>
@@ -932,14 +932,14 @@ Speedup_{max} = \frac{1}{1-F}
 <p>下面把课件中的数组开方写成一个完整函数。假设 <code>array</code> 指向至少 <code>n</code> 个有效的 <code>float</code>，<code>n &gt;= 0</code>，示例输入为有限的非负数，目标平台支持 SSE，编译时也启用相应支持：</p>
 <div class="code-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;math.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;xmmintrin.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">sqrt_array</span><span class="params">(<span class="type">float</span> *<span class="built_in">array</span>, <span class="type">int</span> n)</span></span><br><span class="line">{</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>;</span><br><span class="line">    <span class="type">int</span> vector_end = n - n % <span class="number">4</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (; i &lt; vector_end; i += <span class="number">4</span>) {</span><br><span class="line">        __m128 values = _mm_loadu_ps(<span class="built_in">array</span> + i);</span><br><span class="line">        __m128 result = _mm_sqrt_ps(values);</span><br><span class="line">        _mm_storeu_ps(<span class="built_in">array</span> + i, result);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> (; i &lt; n; i++) {</span><br><span class="line">        <span class="built_in">array</span>[i] = sqrtf(<span class="built_in">array</span>[i]);</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
 
-<p>我们逐行看关键部分：<code>__m128</code> 表示这里使用的 128 位单精度向量类型；<code>_mm_loadu_ps</code> 从内存读入四个连续的 <code>float</code>；<code>_mm_sqrt_ps</code> 分别对四个元素开方；<code>_mm_storeu_ps</code> 把四个结果写回。</p>
+<p>我们看循环里的三步：<code>_mm_loadu_ps</code> 先读入四个连续的 <code>float</code>，<code>_mm_sqrt_ps</code> 分别开方，<code>_mm_storeu_ps</code> 再把四个结果存回去。中间的 <code>__m128</code> 就是保存这四个单精度数的 128 位向量类型。</p>
 <p>名字里的 <code>u</code> 表示地址可以不按 16 byte 对齐；一次操作仍然会访问四个 <code>float</code>，所以这四个元素都应位于有效数组范围内。</p>
 <h3 id="不足四个的零头怎么办？"><a href="#不足四个的零头怎么办？" class="headerlink" title="不足四个的零头怎么办？"></a>不足四个的零头怎么办？</h3><p>如果 <code>n=10</code>，前面的向量循环只处理 <code>[0,4)</code> 和 <code>[4,8)</code> 两段，剩下的第 8、9 个元素交给后面的标量循环。这里 <code>vector_end=8</code>，因此每次向量加载都保证至少还有四个合法元素。</p>
-<p>若循环条件写成 <code>i &lt; n</code>，最后一次会从 <code>array+8</code> 读取第 8 到第 11 个元素，其中第 10、11 个已经越界。因此向量循环在 <code>vector_end</code> 处结束，剩余元素逐个处理。</p>
+<p>如果仍然把条件写成 <code>i &lt; n</code>，<code>i=8</code> 时还会进入向量循环，一次读到第 11 个元素；但数组只有下标 0 到 9，第 10、11 个已经越界了。所以先算好 <code>vector_end</code>，零头交给后面的普通循环处理。</p>
 <p>不同指令集也可能支持掩码 Mask，只让部分通道参与运算或访存；RISC-V 向量扩展则可以设置实际处理的元素数，后面会介绍。不过，对于这里的 SSE 例子，用标量循环处理零头最容易理解。</p>
 <h3 id="循环展开与向量化的配合"><a href="#循环展开与向量化的配合" class="headerlink" title="循环展开与向量化的配合"></a>循环展开与向量化的配合</h3><p>还记得第 10 章的循环展开吗？把循环体复制四次，可以减少循环控制开销，并给调度器更多独立指令；但是，展开后仍然可能是四条分别处理一个元素的标量指令。</p>
 <p>向量化则是把多个元素的操作表达为向量指令。一段代码可以同时进行循环展开和向量化，例如每次迭代处理两个四元素向量，但二者的作用不同。</p>
-<p>编译器也可能把普通标量循环自动变成向量循环。比较手写 SIMD 与普通 C 代码时，可以结合优化选项和生成的汇编，确认两种版本实际执行了哪些操作。</p>
+<p>另外，编译器可能已经帮普通 C 循环做了自动向量化。如果手写 SIMD 后发现速度差不多，可以先看看生成的汇编：两份代码也许早就用上了同样的向量指令。</p>
 <hr>
 <h2 id="哪些代码适合-SIMD？"><a href="#哪些代码适合-SIMD？" class="headerlink" title="哪些代码适合 SIMD？"></a>哪些代码适合 SIMD？</h2><h3 id="相同操作与数据依赖"><a href="#相同操作与数据依赖" class="headerlink" title="相同操作与数据依赖"></a>相同操作与数据依赖</h3><p>数组开方比较适合 SIMD，因为每个元素执行相同操作，并且一个元素的结果不依赖另一个元素。类似地，对图片的每个像素做相同变换，也经常存在数据级并行机会。</p>
 <p>下面的循环则存在跨迭代依赖：</p>
@@ -949,28 +949,28 @@ Speedup_{max} = \frac{1}{1-F}
 <p>求和则可以先并行计算各项，再合并不同通道的部分结果，这叫作归约 Reduction。SIMD 归约需要额外的合并操作；浮点加法顺序改变后，还可能出现舍入差异。</p>
 <h3 id="数据是否容易一起读进来？"><a href="#数据是否容易一起读进来？" class="headerlink" title="数据是否容易一起读进来？"></a>数据是否容易一起读进来？</h3><p>SIMD 还需要足够的数据供给。连续存储通常最方便，一次向量加载就能把多个相邻元素带回来；如果数据间隔很大，即使每个元素的计算互不依赖，也可能需要额外的重排、收集或多次加载。</p>
 <p>某些指令集支持跨步访问或 gather，可以从不连续的位置收集数据。这些操作的成本与连续加载有所不同，评估收益时要把数据搬运和算术计算的时间一起考虑。</p>
-<p>这与上一章的缓存正好连起来：缓存分块提高数据复用，向量化减少处理一批元素所需的指令，两种优化可以配合使用。如果内存带宽已经用满，再增加计算通道也可能只是在等数据。</p>
+<p>SIMD 可以与上一章的缓存分块配合使用：分块减少重复加载，向量指令减少运算指令数。如果性能已经受内存带宽限制，单独增加计算能力的效果就很有限。</p>
 <h3 id="矩阵乘法中的应用"><a href="#矩阵乘法中的应用" class="headerlink" title="矩阵乘法中的应用"></a>矩阵乘法中的应用</h3><p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-12_09-36-50.png" alt="Snipaste_2026-05-12_09-36-50"></p>
 <p>上图计算的是 A 的一行与 B 的一列的点积。对应元素的乘法可以并行，但最后要把乘积加起来，才能得到 C 中一个位置的结果。</p>
-<p>对于按行优先存储的 B，一列数据并不连续，所以“数学上能并行”和“硬件上能便宜地加载”是两个问题。我们也可以换一个方向：同时计算 C 同一行中的多个相邻位置。</p>
+<p>按行存储的 B 在这里有些不方便：我们要的是一列，内存里却是一行接一行。可以换个算法安排，同时计算 C 一行中的几个相邻元素，让读取 B 的方向也变成沿行访问。</p>
 <p>固定 <code>i、k</code> 后，使用同一个 <code>A[i][k]</code>，分别乘以 <code>B[k][j]、B[k][j+1]、B[k][j+2]、B[k][j+3]</code>，再累加到 C 对应的四个位置。把 <code>A[i][k]</code> 复制到向量的各个通道，这种操作叫作广播 Broadcast：</p>
 <div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">A 的广播：[ a,  a,  a,  a ]</span><br><span class="line">B 的一段：[ b0, b1, b2, b3 ]</span><br><span class="line">对应相乘：[ a*b0, a*b1, a*b2, a*b3 ]</span><br></pre></td></tr></table></figure></div>
 
 <p>这样 B 的四个元素是连续的，C 的四个结果也可以分别保存在四个通道中，不必先把它们横向加成一个值。继续遍历 <code>k</code>，就能逐步累加出这四个输出元素。</p>
-<p>这里仍然需要结合矩阵尺寸、尾部处理和缓存布局安排代码，但它说明了一件事情：并行机会不只存在于一个结果内部，也可以存在于多个独立结果之间。选择哪一种，往往取决于数据如何存储以及硬件提供了哪些操作。</p>
+<p>这两种写法分别对单个点积中的乘法、多个输出元素的计算进行向量化。实现时需要根据矩阵的存储方式选择，并处理好不足一个向量长度的部分。</p>
 <hr>
 <h2 id="RISC-V-向量扩展"><a href="#RISC-V-向量扩展" class="headerlink" title="RISC-V 向量扩展"></a>RISC-V 向量扩展</h2><p>前面用 SSE 讲解了固定宽度向量：128 位中能放四个 <code>float</code>，循环就按四个一组前进。RISC-V 向量扩展提供了另一种编程方式：通过设置元素类型和实际向量长度，让程序根据硬件能力处理一批元素。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-14_08-44-56.png" alt="Snipaste_2026-05-14_08-44-56"></p>
 <p>图中采用课件中的早期 RVV 写法，用当前工具链编译时需要按对应版本改写。这里主要看它的执行过程：设置向量参数、加载一批元素、运算、存回，再更新指针和剩余数量。</p>
-<p>RISC-V 向量扩展提供 32 个向量寄存器。<code>vsetvli</code> 等配置指令结合待处理数量、元素宽度和寄存器分组，确定本次实际向量长度 <code>vl</code>。程序按返回的 <code>vl</code> 更新位置，就能适应不同的向量配置。</p>
+<p>RISC-V 向量扩展提供 32 个向量寄存器。每轮开始时，用 <code>vsetvli</code> 等配置指令给出剩余数量、元素宽度和寄存器分组，得到这一次实际处理的元素数 <code>vl</code>。后面的加载、计算和指针更新都按这个 <code>vl</code> 进行，因此程序可以适应不同的向量配置。</p>
 <p>我们可以用伪代码表示：</p>
 <div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">remaining = 元素总数</span><br><span class="line">pointer = 数组起点</span><br><span class="line">while remaining &gt; 0:</span><br><span class="line">    vl = 根据 remaining 和向量配置设置本次长度</span><br><span class="line">    加载 vl 个元素</span><br><span class="line">    对这 vl 个元素执行相同运算</span><br><span class="line">    存回 vl 个结果</span><br><span class="line">    pointer += vl * 每个元素的字节数</span><br><span class="line">    remaining -= vl</span><br></pre></td></tr></table></figure></div>
 
 <p>剩余元素较少时，可以设置较短的 <code>vl</code> 来处理最后一批。每轮都依据配置指令返回的实际长度推进指针和剩余计数。</p>
 <p>向量长度决定一条指令处理多少元素，物理执行通道决定这些元素怎样分批完成。例如，较长的向量可以由较少的运算单元分多拍处理，具体耗时取决于硬件实现。</p>
 <hr>
-<p>这一章先用阿姆达尔定律分析加速上限，再介绍 SIMD 如何同时处理多个数据。读者可以用 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="1.699ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 751 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="F=0.8"><g data-mml-node="mi" data-latex="F"><path data-c="1D439" d="M199 656C199 646 210 641 231 641C271 641 291 637 291 628C291 625 289 618 286 605L156 82C150 60 140 47 126 42C119 40 101 39 70 39C48 39 38 37 38 16C38 5 44 0 57 0L187 3L335 0C351 0 359 8 359 23C359 40 348 39 322 39C278 39 253 41 247 46C244 47 243 51 243 56L307 321L400 321C446 321 478 319 478 281C478 268 476 252 471 233C470 230 469 226 468 222C468 211 473 206 484 206C489 207 496 214 503 229L557 444C559 452 560 458 560 461C557 470 551 475 544 475C536 475 530 467 526 452C516 414 502 390 486 378C470 366 442 360 402 360L317 360L379 606C387 640 387 641 429 641L559 641C656 641 700 626 700 537C700 517 699 499 697 484C696 473 695 467 695 466C695 455 700 450 710 450C720 450 726 459 728 478L748 649C751 677 744 680 717 680L233 680C210 680 199 679 199 656Z"></path></g></g></g></svg><mjx-break size="4"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.28ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2333.8 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="F=0.8"><g data-mml-node="mo" data-latex="="><path data-c="3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z"></path></g><g data-mml-node="mn" data-latex="0.8" transform="translate(1055.8,0)"><path data-c="30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"></path><path data-c="2E" d="M192 53C192 82 168 106 139 106C110 106 86 82 86 53C86 24 110 0 139 0C168 0 192 24 192 53Z" transform="translate(500,0)"></path><path data-c="38" d="M250 666C201 666 158 650 122 618C86 586 68 546 68 497C68 456 83 419 113 386C120 378 142 361 179 335C88 288 42 227 42 153C42 100 64 57 107 24C147-7 194-22 249-22C305-22 354-4 395 32C436 68 457 115 457 170C457 216 441 257 408 294C396 307 365 330 316 361C393 402 431 454 431 515C431 606 344 666 250 666M379 515C379 463 348 418 286 381L167 459C136 479 120 505 120 536C120 596 185 633 249 633C318 633 379 584 379 515M250 14C168 14 99 73 99 153C99 220 136 274 210 315L328 240C376 209 400 174 400 134C400 62 325 14 250 14Z" transform="translate(778,0)"></path></g></g></g></svg></mjx-container> 复算不同局部加速倍数的收益，再追踪数组开方在 <code>n=0、1、4、5、10</code> 时的循环范围。分析并行性能时，把数据依赖、访存供给、串行部分和分工开销一起考虑，就能更好地解释实际测得的加速比。</p>
-<p>本章主要讨论一个线程内部的数据级并行，而下一章我们将介绍线程级并行与 OpenMP，真正把一段程序的工作分给多个线程，并看看共享变量为什么会让事情变得复杂。</p>
+<p>到这里，数组开方和矩阵乘法都可以用向量指令来写了。遇到其它循环，也可以先检查两件事：各元素能否独立计算，数据是否方便成组读取。</p>
+<p>下一章我们再把工作分给多个线程，用 OpenMP 写一些真正跑在多核上的程序。共享变量也会随之出现一些新问题，求个和都可能算错，我们到时再看。</p>
 <hr>
 <p><a href="https://aaaaa114514-1.github.io/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">回到目录</a> </p>
 
@@ -987,7 +987,7 @@ Speedup_{max} = \frac{1}{1-F}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 10:31:28
+                    :</strong> 2026-12-05 17:50:07
             </li>
         
         <li>
@@ -1089,11 +1089,11 @@ Speedup_{max} = \frac{1}{1-F}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 52 篇文章
+                        共撰写了 53 篇文章
                     </span>
                     
                         <span>
-                            共 142.9k 字
+                            共 146.8k 字
                         </span>
                     
                 </p>

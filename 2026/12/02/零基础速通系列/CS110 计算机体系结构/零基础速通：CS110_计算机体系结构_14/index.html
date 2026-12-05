@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-02T06:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T02:31:28.877Z">
+<meta property="article:modified_time" content="2026-12-05T09:50:07.965Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">52</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">53</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 10:31:28</span>
-            <span class="mobile">2026-12-05 10:31:28</span>
+            <span class="desktop">2026-12-05 17:50:07</span>
+            <span class="mobile">2026-12-05 17:50:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -772,12 +772,12 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6.8k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6.6k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>24 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>23 分钟</span>
         </span>
     
     
@@ -797,23 +797,23 @@ mjx-container[display="true"] + br {
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
 			<p>上一章我们介绍了 SIMD，让一条指令对多个数据执行相同的操作。但如果不同部分的工作并不完全相同，或者我们希望让多个核心一起计算，就需要把工作分给多个线程。</p>
-<p>这看起来像是把一份工作交给几个人分别完成。不过，几个人如果同时修改同一本账本，就可能有人刚写下结果，另一个人又拿着旧账把它覆盖了。因此，这一章除了介绍如何并行，还要解决怎样保证结果正确的问题，最后再看看多核和缓存如何支持这些操作。</p>
+<p>多个线程各算各的数据，通常比较省心；一旦同时修改同一个变量，事情就复杂了，连 <code>sum += a[i]</code> 都可能算错。这一章先用 OpenMP 写并行程序，再讨论同步和原子操作，最后看看多核缓存怎样配合这些访问。</p>
 <hr>
 <h2 id="线程与分叉合并模型"><a href="#线程与分叉合并模型" class="headerlink" title="线程与分叉合并模型"></a>线程与分叉合并模型</h2><h3 id="线程-Thread"><a href="#线程-Thread" class="headerlink" title="线程 Thread"></a>线程 Thread</h3><p>一个进程可以包含多个线程。同一进程内的线程共享地址空间，包括全局变量和堆等数据，但各自具有独立的执行状态，例如程序计数器 PC、寄存器和栈。这样，一个线程执行到哪里，不必与另一个线程相同；同时，它们又可以通过共享内存交换数据。</p>
 <p>每个线程的栈保存自己的调用信息和局部变量，同时仍位于进程共享的地址空间中。如果把栈上对象的地址交给另一个线程，对方也可以访问它，此时需要保证对象仍然存活，并正确同步相关读写。</p>
 <p>多个软件线程不一定同时执行。在单个执行资源上，它们可以由操作系统轮流调度；有多个核心或硬件线程时，则可能真正并行。<strong>软件线程数、逻辑处理器数和物理核心数不是同一个概念。</strong></p>
 <h3 id="Fork-Join-Model"><a href="#Fork-Join-Model" class="headerlink" title="Fork-Join Model"></a>Fork-Join Model</h3><p>我们常用的并行组织方式叫作<strong>分叉-合并模型 Fork-Join Model</strong>：程序先串行执行，遇到可以分工的部分时，由一组线程共同完成；等这部分工作结束，再汇合回后面的执行流程。</p>
-<p>可以把它理解成小组作业：先一起确定任务，再分别完成各自部分，最后收齐结果继续下一阶段。这里的 fork 描述的是并行分工，不必等同于操作系统中创建新进程的 <code>fork()</code> 系统调用。</p>
+<p>例如，把数组分成几段交给不同线程处理，所有线程完成后，再继续执行后面的代码，就符合这种模型。这里的 fork 指分出并行工作，和操作系统创建进程的 <code>fork()</code> 含义不同。</p>
 <p>接下来介绍的 OpenMP，就能帮助我们表达这种结构。</p>
 <hr>
-<h2 id="OpenMP-基础"><a href="#OpenMP-基础" class="headerlink" title="OpenMP 基础"></a>OpenMP 基础</h2><h3 id="第一个并行区域"><a href="#第一个并行区域" class="headerlink" title="第一个并行区域"></a>第一个并行区域</h3><p>OpenMP 提供编译指示、运行时函数和环境变量，使 C/C++ 等语言能够表达共享内存并行。</p>
+<h2 id="OpenMP-基础"><a href="#OpenMP-基础" class="headerlink" title="OpenMP 基础"></a>OpenMP 基础</h2><h3 id="第一个并行区域"><a href="#第一个并行区域" class="headerlink" title="第一个并行区域"></a>第一个并行区域</h3><p>OpenMP 可以让我们在现有 C/C++ 代码上加一些编译指示，把指定部分交给多个线程执行，也提供了查询线程编号等运行时函数。先写一个熟悉的 Hello World：</p>
 <div class="code-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;omp.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">{</span><br><span class="line">    <span class="meta">#<span class="keyword">pragma</span> omp parallel num_threads(4)</span></span><br><span class="line">    {</span><br><span class="line">        <span class="type">int</span> tid = omp_get_thread_num();</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">"Hello from thread %d\n"</span>, tid);</span><br><span class="line">        <span class="keyword">if</span> (tid == <span class="number">0</span>) {</span><br><span class="line">            <span class="built_in">printf</span>(<span class="string">"Team size: %d\n"</span>, omp_get_num_threads());</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">puts</span>(<span class="string">"All threads finished this region."</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
 
 <p>在支持 OpenMP 的 GCC 环境中，可以用下面的方式编译，假设这段代码保存在 <code>hello.c</code> 中：</p>
 <div class="code-container" data-rel="Sh"><figure class="iseeu highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">gcc -O2 -fopenmp hello.c -o hello</span><br></pre></td></tr></table></figure></div>
 
-<p><code>#pragma omp parallel</code> 后面是一个结构化代码块，进入它时形成线程团队，每个线程都执行一次这个块。<code>num_threads(4)</code> 请求使用四个线程；实际团队大小还可能受到运行时设置和资源限制影响，可以通过 <code>omp_get_num_threads()</code> 查询。</p>
-<p><code>omp_get_thread_num()</code> 返回当前线程在团队中的编号，从 0 开始。线程 0 是团队的主线程；各线程的打印先后则由实际调度决定，运行多次可能看到不同的输出顺序。</p>
+<p>先看 <code>#pragma omp parallel</code>：它后面的大括号就是并行区域，每个参与线程都会执行一次其中的代码。<code>num_threads(4)</code> 请求四个线程，但运行时设置和资源限制可能影响实际数量，所以示例又调用 <code>omp_get_num_threads()</code> 把它打印出来。</p>
+<p><code>omp_get_thread_num()</code> 返回当前线程在团队中的编号，从 0 开始，其中线程 0 是主线程。编号只表示身份，打印时可不会乖乖按 0、1、2、3 排队——运行几次，顺序很可能不同。</p>
 <p>并行区域结束时，线程会等待这一区域的工作完成，然后再继续区域外的代码，因此最后一句是在这一区域汇合以后执行的。运行时可以复用工作线程，不必每次都真的创建、销毁一批操作系统线程。</p>
 <h3 id="Shared、Private-与-Firstprivate"><a href="#Shared、Private-与-Firstprivate" class="headerlink" title="Shared、Private 与 Firstprivate"></a>Shared、Private 与 Firstprivate</h3><p>同样一个变量名，在并行区域里到底表示同一个对象，还是每个线程各有一份？这是 OpenMP 中非常重要的问题。</p>
 <ul>
@@ -822,9 +822,9 @@ mjx-container[display="true"] + br {
 <li><strong>firstprivate</strong>：每个线程获得独立副本，并使用进入区域前的值初始化。</li>
 </ul>
 <p>在前面的例子中，块内声明的 <code>tid</code> 是每个线程自己的局部变量；并行区域外定义的普通变量则往往默认共享。实际规则还有其它情况，可以使用 <code>default(none)</code> 要求明确指定相关变量的属性，减少遗漏。</p>
-<p>私有指针的例子很能说明这一点：每个线程可以有自己的指针变量，但这些指针若保存相同地址，就仍在访问同一片数组。判断是否竞争时，沿着指针看它们最终读写的内存位置即可。</p>
+<p>指针尤其值得多看一眼：每个线程虽然各有一个指针变量，但如果里面存的都是同一个地址，最后访问的还是同一片数组。要判断有没有竞争，得看它们实际读写的位置。</p>
 <hr>
-<h2 id="分配循环与任务"><a href="#分配循环与任务" class="headerlink" title="分配循环与任务"></a>分配循环与任务</h2><h3 id="Parallel-For"><a href="#Parallel-For" class="headerlink" title="Parallel For"></a>Parallel For</h3><p>只写 <code>parallel</code>，意味着每个线程都执行整个代码块。如果代码块里有一个普通循环，就可能每个线程都把所有迭代做一遍。想把循环迭代分给团队，需要使用工作共享指示 <code>for</code>，或者组合形式 <code>parallel for</code>：</p>
+<h2 id="分配循环与任务"><a href="#分配循环与任务" class="headerlink" title="分配循环与任务"></a>分配循环与任务</h2><h3 id="Parallel-For"><a href="#Parallel-For" class="headerlink" title="Parallel For"></a>Parallel For</h3><p>如果只给普通循环套一个 <code>parallel</code>，每个线程都会把整个循环做一遍，工作反而重复了。要把不同迭代分给不同线程，还需要 <code>for</code>；我们直接使用组合写法 <code>parallel for</code>：</p>
 <div class="code-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">void</span> <span class="title function_">add_arrays</span><span class="params">(<span class="type">const</span> <span class="type">double</span> *a, <span class="type">const</span> <span class="type">double</span> *b, <span class="type">double</span> *c, <span class="type">int</span> n)</span></span><br><span class="line">{</span><br><span class="line">    <span class="meta">#<span class="keyword">pragma</span> omp parallel for default(none) shared(a, b, c, n) schedule(static)</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">        c[i] = a[i] + b[i];</span><br><span class="line">    }</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
 
 <p>这里假设 <code>n &gt;= 0</code>，三个数组均至少有 <code>n</code> 个元素，并且它们的存储范围互不重叠。每次迭代读对应的输入位置、写不同的输出位置，所以可以独立分配。循环变量 <code>i</code> 按 OpenMP 规则是私有的，不需要每个线程争用同一个计数器。</p>
@@ -875,7 +875,7 @@ mjx-container[display="true"] + br {
 <blockquote>
 <p>假设 <code>sum=0</code>，线程 A 要加 3，线程 B 要加 5。A 读取 0，B 也读取 0；随后 A 写回 3，B 写回 5。最后得到 5，而正确结果应该是 8。</p>
 </blockquote>
-<p>上面的交错展示了一种丢失更新的情况。在 C/C++ 中，缺少同步的非原子冲突访问会导致未定义行为，实际后果可能更复杂。这里应使用归约、原子操作或锁来协调更新；<code>volatile</code> 只涉及特定的访问语义，普通读改写仍分为多个步骤。</p>
+<p>这个例子里，A 加上的 3 被 B 覆盖了。不过，C/C++ 对这类缺少同步的非原子冲突访问规定的是未定义行为，实际结果还可能更复杂。我们需要用归约、原子操作或锁来处理；加上 <code>volatile</code> 也不会把读、加、写三个步骤变成一个整体。</p>
 <h3 id="Reduction"><a href="#Reduction" class="headerlink" title="Reduction"></a>Reduction</h3><p>求和是一种<strong>归约 Reduction</strong>：先分别计算部分结果，再合并为一个结果。与其让每次加法都争抢共享变量，不如让每个线程先有自己的累加器。</p>
 <p>OpenMP 可以直接表达这种意图。下面用积分近似计算 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.29ex" height="1ex" role="img" focusable="false" viewBox="0 -431 570 442"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="\pi"><g data-mml-node="mi" data-latex="\pi"><path data-c="1D70B" d="M524 431L194 431C153 431 117 415 88 384C74 369 27 305 27 292C31 285 31 279 43 279C50 279 56 283 62 292C94 341 135 366 184 366L235 366C212 279 170 172 110 45C105 33 102 24 102 19C102-1 113-11 134-11C153-11 167 0 176 21C194 78 207 122 214 152L269 366L372 366C345 247 331 164 331 117C331 68 342-11 379-11C400-11 423 9 423 30C423 35 421 43 417 53C398 100 389 153 389 214C389 261 395 312 406 366L515 366C550 366 567 378 567 403C567 426 549 431 524 431Z"></path></g></g></g></svg></mjx-container>：</p>
 <p><mjx-container class="MathJax" jax="SVG" overflow="overflow" display="true"><svg style="vertical-align: -2.063ex;" xmlns="http://www.w3.org/2000/svg" width="18.733ex" height="5.59ex" role="img" focusable="false" viewBox="0 -1559 8279.9 2470.9"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="
@@ -884,25 +884,25 @@ mjx-container[display="true"] + br {
 <p>把区间分成 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 600 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n"><g data-mml-node="mi" data-latex="n"><path data-c="1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"></path></g></g></g></svg></mjx-container> 段，使用每段中点的函数值乘以宽度：</p>
 <div class="code-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;omp.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span></span><br><span class="line">{</span><br><span class="line">    <span class="type">const</span> <span class="type">int</span> n = <span class="number">1000000</span>;</span><br><span class="line">    <span class="type">const</span> <span class="type">double</span> step = <span class="number">1.0</span> / n;</span><br><span class="line">    <span class="type">double</span> sum = <span class="number">0.0</span>;</span><br><span class="line">    <span class="type">double</span> start = omp_get_wtime();</span><br><span class="line"></span><br><span class="line">    <span class="meta">#<span class="keyword">pragma</span> omp parallel for default(none) shared(n, step) reduction(+:sum) schedule(static)</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; n; i++) {</span><br><span class="line">        <span class="type">double</span> x = (i + <span class="number">0.5</span>) * step;</span><br><span class="line">        sum += <span class="number">4.0</span> / (<span class="number">1.0</span> + x*x);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="type">double</span> pi = sum * step;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"pi = %.12f, time = %.6f s\n"</span>, pi, omp_get_wtime() - start);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br></pre></td></tr></table></figure></div>
 
-<p><code>reduction(+:sum)</code> 会为参与者提供私有的归约副本，加法归约的副本以 0 初始化，最后再与原始变量按指定操作合并。这里原来的 <code>sum</code> 也是 0，因此就是所有部分和的总和。</p>
+<p>这里增加的 <code>reduction(+:sum)</code> 会给各线程准备私有的求和副本，初始值为 0。线程先各算各的，最后再把部分和加到原来的 <code>sum</code> 上。例子中原来的 <code>sum</code> 也是 0，所以最终得到的就是总和。</p>
 <p>循环内的 <code>x</code> 每次局部声明，不会被其它线程覆盖。循环结束后再读取总和，既避免竞争，也不需要让每一次加法都进入临界区。</p>
 <p>不过，浮点加法不满足精确的结合律，不同线程数、不同合并顺序可能导致末尾几位不同。这与数据竞争造成的错误不同：**正确的并行归约也不一定与串行求和逐 bit 相同。**检查数值时应结合算法和误差要求选择容差。</p>
 <hr>
-<h2 id="同步-Synchronization"><a href="#同步-Synchronization" class="headerlink" title="同步 Synchronization"></a>同步 Synchronization</h2><h3 id="Barrier-与-Critical"><a href="#Barrier-与-Critical" class="headerlink" title="Barrier 与 Critical"></a>Barrier 与 Critical</h3><p><strong>屏障 Barrier</strong> 像是一个集合点：团队中的线程全部到达后，再继续下一阶段。它适合协调阶段之间的先后关系。对于刚才的求和，冲突发生在累加过程中，所以需要在累加时使用归约或互斥；末尾的屏障只负责等大家结束。</p>
+<h2 id="同步-Synchronization"><a href="#同步-Synchronization" class="headerlink" title="同步 Synchronization"></a>同步 Synchronization</h2><h3 id="Barrier-与-Critical"><a href="#Barrier-与-Critical" class="headerlink" title="Barrier 与 Critical"></a>Barrier 与 Critical</h3><p><strong>屏障 Barrier</strong> 可以看作线程约定的集合点：先到的等一等，全部到齐后再继续。它适合用在两个计算阶段之间。不过，前面求和的错误在累加时就已经发生了，最后等大家全部算完也补救不了，累加本身仍要用归约或互斥处理。</p>
 <p><strong>临界区 Critical Section</strong> 保证同一互斥范围内一次只有一个线程执行。OpenMP 可以写成 <code>#pragma omp critical</code>，也可以命名，例如 <code>critical(account)</code>。要保护同一组共享操作，应让相关临界区使用相同名字，纳入同一互斥范围。</p>
-<p>如果将一次共享更新放进正确的临界区，并保证所有冲突访问都遵守同一保护规则，就能避免这些访问同时进行。但临界区里的工作会串行化，锁竞争还会增加开销，所以不应把整个大循环全部锁住后，又期待得到明显的并行加速。</p>
+<p>把共享更新放入临界区，并让所有相关的冲突访问遵守同一互斥规则，就可以避免它们同时执行。临界区中的代码按顺序执行，因此保护范围过大会减少并行工作，还可能增加锁竞争的开销。</p>
 <h3 id="Atomic-与锁"><a href="#Atomic-与锁" class="headerlink" title="Atomic 与锁"></a>Atomic 与锁</h3><p>对于合适的单个共享更新，OpenMP 还可以使用原子指示。例如在已经建立的并行循环中：</p>
 <div class="code-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">pragma</span> omp atomic update</span></span><br><span class="line">counter += <span class="number">1</span>;</span><br></pre></td></tr></table></figure></div>
 
-<p>它保证这个受支持的更新具有原子性。对同一对象的其它冲突访问，也应使用相容的原子操作或同步机制，形成完整的保护规则。</p>
-<p>atomic 适合受支持的单个更新。检查余额、扣钱、登记交易这类涉及多步的操作，则可以放进同一个临界区或锁的保护范围，使整个过程相对于其它同类操作保持完整。</p>
-<p>锁的基本流程是：<strong>获取 Acquire → 访问受保护数据 → 释放 Release</strong>。获取锁保证互斥，相应的内存顺序约束则把临界区中的修改发布给后续获取者。编写高级语言程序时，可以通过 OpenMP、标准原子类型或成熟同步库获得这些保证。</p>
+<p>加上这条指示后，<code>counter += 1</code> 就按原子更新处理，其它线程无法在这次读改写中间插入冲突操作。当然，所有访问这个计数器的地方都要配合使用相容的原子操作或同步方式，不能只保护其中一处。</p>
+<p>atomic 适用于规定形式的单次更新。如果需要连续修改多个变量，例如同时更新队列元素和队尾下标，就需要用临界区或锁保护整个操作。</p>
+<p>使用锁时，线程先<strong>获取 Acquire</strong>，再访问受保护的数据，最后<strong>释放 Release</strong>。锁同时提供互斥和相应的内存顺序保证，使后续获得锁的线程能看到之前临界区的修改。高级语言中一般通过 OpenMP 或标准同步库完成这些操作。</p>
 <h3 id="死锁-Deadlock"><a href="#死锁-Deadlock" class="headerlink" title="死锁 Deadlock"></a>死锁 Deadlock</h3><p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-26_08-24-23.png" alt="Snipaste_2026-05-26_08-24-23"></p>
 <p>上图给出一种典型情况：线程 0 先拿 A 锁，再等 B 锁；线程 1 先拿 B 锁，再等 A 锁。如果两者各拿到第一把锁，之后就会互相等待，谁也无法继续，这就是死锁。</p>
-<p>图中的休眠只是为了更容易观察交错，不是死锁成立的必要条件。为了避免死锁，一个常见的办法是规定所有线程都按同样顺序获取多把锁，例如始终先 A 后 B，并保证所有退出路径都会正确释放。另一个需要警惕的情况是在只有部分线程会经过的分支里放团队屏障：其它线程永远不到这个集合点，也会造成等待问题。</p>
+<p>图中的休眠延长了两个线程各自持有一把锁的时间，使死锁更容易出现。常见的避免方法是让所有线程按相同顺序获取锁，例如先 A 后 B，并在退出时释放已获取的锁。团队屏障也要求所有相关线程按规定参与；若只有部分线程执行到屏障，其余线程跳过，就可能一直等待。</p>
 <hr>
 <h2 id="硬件怎样实现原子操作？"><a href="#硬件怎样实现原子操作？" class="headerlink" title="硬件怎样实现原子操作？"></a>硬件怎样实现原子操作？</h2><h3 id="普通检查再写入为什么不够"><a href="#普通检查再写入为什么不够" class="headerlink" title="普通检查再写入为什么不够"></a>普通检查再写入为什么不够</h3><p>假设锁变量 0 表示空闲、1 表示占用。如果每个线程都先普通读取它，看到 0 后再普通写入 1，那么两个线程可能同时读到 0，之后都认为自己成功上锁。</p>
-<p>“检查并获得所有权”需要作为一个整体完成，让其它线程观察到不可分割的效果，这就是<strong>原子性 Atomicity</strong>。硬件可以花多个周期实现它，同时协调相关内存访问。</p>
+<p>因此，“看到 0”和“把它改为 1”得作为一个不可分割的操作，才能保证只有一个线程成功取得锁。这就是<strong>原子性 Atomicity</strong>。所谓不可分割，指的是其它线程观察到的效果，硬件内部仍可以花多个周期完成。</p>
 <h3 id="LR-SC-读写对"><a href="#LR-SC-读写对" class="headerlink" title="LR/SC 读写对"></a>LR/SC 读写对</h3><p>RISC-V 的原子扩展提供 <strong>Load-Reserved / Store-Conditional，LR/SC</strong>：</p>
 <ul>
 <li>LR 读取一个值，并建立对相关内存范围的保留记录。</li>
@@ -917,9 +917,9 @@ mjx-container[display="true"] + br {
 
 <p>每次尝试都把 1 换入锁。如果返回的旧值是 0，说明这次拿到了原来空闲的锁；如果旧值是 1，说明锁已经被占用，继续等待。释放时写入 0，不需要保留旧值，因此目标寄存器使用 <code>x0</code>。</p>
 <p><code>.aq</code> 与 <code>.rl</code> 分别提供 acquire 和 release 的相关顺序约束，使锁的获取、释放与临界区内其它读写按要求衔接。</p>
-<p>不断循环等待的方式称为<strong>自旋 Spin</strong>。等待很短时，它可能避免线程休眠与唤醒的开销；等待很长时，又会占用执行资源和缓存一致性带宽。因此，实际锁会采用更完善的等待、退避或阻塞策略，本例主要用于理解硬件提供了什么保证。</p>
+<p>这种反复尝试获取锁的等待方式称为<strong>自旋 Spin</strong>。等待较短时，自旋省去了线程休眠与唤醒的开销；等待较长时，则会持续占用执行资源并产生一致性通信。实际锁的实现还会结合退避或阻塞等方式减少开销。</p>
 <hr>
-<h2 id="多核与硬件多线程"><a href="#多核与硬件多线程" class="headerlink" title="多核与硬件多线程"></a>多核与硬件多线程</h2><h3 id="多核处理器-Multi-core-Processor"><a href="#多核处理器-Multi-core-Processor" class="headerlink" title="多核处理器 Multi-core Processor"></a>多核处理器 Multi-core Processor</h3><p>多核处理器包含多个能够独立推进指令流的核心。各核心通常有私有一级缓存，部分下层缓存和主存由多个核心共享；L2、L3 的具体共享范围则随处理器设计而变化。</p>
+<h2 id="多核与硬件多线程"><a href="#多核与硬件多线程" class="headerlink" title="多核与硬件多线程"></a>多核与硬件多线程</h2><h3 id="多核处理器-Multi-core-Processor"><a href="#多核处理器-Multi-core-Processor" class="headerlink" title="多核处理器 Multi-core Processor"></a>多核处理器 Multi-core Processor</h3><p>多核处理器里，每个核心可以独立取指、执行自己的程序。核心通常各有私有一级缓存，再共享部分下层缓存和主存。至于 L2、L3 具体由谁共享，要看处理器的设计。</p>
 <p>在 <strong>UMA，Uniform Memory Access</strong> 模型中，处理器访问主存的代价相对均匀；在 <strong>NUMA，Non-Uniform Memory Access</strong> 系统中，访问本地与远端内存可能有明显不同的延迟和带宽。NUMA 可以出现在一台多插槽共享内存机器里，不一定要跨一个计算机集群。</p>
 <p>共享地址空间方便了线程交换数据，访问成本则与数据位置和线程所在核心有关。在 NUMA 系统上，让线程尽量使用附近的内存，往往有助于改善性能。</p>
 <h3 id="硬件多线程与-SMT"><a href="#硬件多线程与-SMT" class="headerlink" title="硬件多线程与 SMT"></a>硬件多线程与 SMT</h3><p>增加物理核心需要增加较多执行资源。另一种思路是，让一个核心保存多个线程的硬件上下文，在一个线程等待数据时，利用其它线程填补空闲位置。</p>
@@ -933,7 +933,7 @@ mjx-container[display="true"] + br {
 <p>SMT 通过同时选取多个线程的指令来提高硬件利用率。软件仍通过锁、原子操作等方式协调共享数据。Intel 的 Hyper-Threading（超线程）就是 SMT 的一种实现。</p>
 <p>例如，“8 核 16 线程”通常表示 8 个物理核心各支持两个硬件线程。同一核心的逻辑线程共享执行单元、缓存或带宽；收益取决于它们能否利用彼此空闲的资源。若两者争用同一瓶颈，单个线程也可能变慢。</p>
 <hr>
-<h2 id="多核下的缓存一致性"><a href="#多核下的缓存一致性" class="headerlink" title="多核下的缓存一致性"></a>多核下的缓存一致性</h2><h3 id="多份副本怎样保持正确？"><a href="#多份副本怎样保持正确？" class="headerlink" title="多份副本怎样保持正确？"></a>多份副本怎样保持正确？</h3><p>上一章里，缓存保存主存数据的副本。现在多个核心分别有私有缓存，同一个地址可能同时出现在不同缓存里。如果核心 A 修改自己的副本，核心 B 继续读旧副本，就会发生问题。</p>
+<h2 id="多核下的缓存一致性"><a href="#多核下的缓存一致性" class="headerlink" title="多核下的缓存一致性"></a>多核下的缓存一致性</h2><h3 id="多份副本怎样保持正确？"><a href="#多份副本怎样保持正确？" class="headerlink" title="多份副本怎样保持正确？"></a>多份副本怎样保持正确？</h3><p>前面讲缓存时，我们只考虑了一份主存数据在缓存中的副本。现在每个核心各有缓存，同一个地址就可能存了好几份。核心 A 改完自己的那份，核心 B 却继续用旧值，这显然会出问题。</p>
 <p>硬件需要用<strong>缓存一致性 Cache Coherence</strong> 协议协调这些副本，使对同一地址的写入和后续读取符合相应的规则。一种常见实现思路是<strong>监听 Snooping</strong>：缓存控制器观察共享互连上的相关请求，并据此调整自己的副本状态。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-05-28_09-21-39.png" alt="Snipaste_2026-05-28_09-21-39"></p>
 <p>图中的缓存不仅接收本核心的读写，还能监听总线上的地址和请求。对于更大的系统，也可以使用目录等方式追踪副本，而不是让每个请求都向所有缓存广播。</p>
@@ -943,7 +943,7 @@ mjx-container[display="true"] + br {
 <li><strong>写更新 Write-update</strong>：传播新的数据，让其它缓存更新已有副本。</li>
 </ul>
 <p>其它核心的写入可能使本地副本失效，随后再读就产生一致性缺失 Coherence Miss。这是协调副本时带来的额外访存开销。</p>
-<h3 id="MSI、MESI-与-MOESI"><a href="#MSI、MESI-与-MOESI" class="headerlink" title="MSI、MESI 与 MOESI"></a>MSI、MESI 与 MOESI</h3><p>为了记录一行当前可怎样使用，协议会维护状态。先理解 MESI 的四种基本状态：</p>
+<h3 id="MSI、MESI-与-MOESI"><a href="#MSI、MESI-与-MOESI" class="headerlink" title="MSI、MESI 与 MOESI"></a>MSI、MESI 与 MOESI</h3><p>缓存控制器还得记住：这一行有没有效，是否被修改过，其它核心是否也有副本。MESI 用下面四种状态记录这些信息：</p>
 <table>
 <thead>
 <tr>
@@ -972,11 +972,10 @@ mjx-container[display="true"] + br {
 <p>例如，A、B 都持有某块的 S 副本。A 要写入时，需要通过协议取得写权限，使 B 的副本变成 I，A 才能持有修改后的 M 副本。B 再读时必须重新请求，最新数据可能由 A 提供，而不一定直接读旧主存。</p>
 </blockquote>
 <p>MSI 使用 M、S、I 三种状态；MESI 加入 E，使独占干净块的某些写入少一次协调。MOESI 再加入 <strong>Owned，O</strong>：一个缓存负责脏数据，其它缓存可以保留共享副本。此时副本保存最新数据，内存可能仍旧过时，因此 O 状态下的共享副本与 MESI 中的干净 S 副本有不同含义。</p>
-<p>这里不要求背下完整状态转移图，先抓住“有效吗、共享吗、修改了吗、谁负责最新数据”这几个问题即可。</p>
 <h3 id="缓存一致性与软件同步"><a href="#缓存一致性与软件同步" class="headerlink" title="缓存一致性与软件同步"></a>缓存一致性与软件同步</h3><p>回到 <code>sum += a[i]</code> 的例子，两个线程可能先后读到同一个旧值，再分别写入结果。每次单独读写都可以符合缓存一致性协议，但整个读改写过程仍需要原子性或互斥保护。</p>
 <p>**缓存一致性、原子性和内存顺序是相关但不同的问题。**一致性主要协调同一内存位置的副本，原子操作保证指定更新不可分割，内存顺序与同步规则则约束不同操作如何被观察。程序仍然需要 reduction、atomic、锁等机制表达自己的要求。</p>
 <h3 id="假共享-False-Sharing"><a href="#假共享-False-Sharing" class="headerlink" title="假共享 False Sharing"></a>假共享 False Sharing</h3><p>还有一种情况，结果可能正确，性能却很差。假设线程 A 反复更新 <code>counter[0]</code>，线程 B 反复更新 <code>counter[1]</code>，它们访问不同对象，本来不需要交换这两个计数结果；但两个计数器恰好位于同一个缓存行里。</p>
-<p>由于一致性通常按缓存行管理，两边写入时就可能反复争夺这一行的所有权，造成失效和数据传输。这叫作<strong>假共享 False Sharing</strong>：程序并没有真正共享同一个计数对象，硬件却因为整行一起管理，把它们绑在了一起。</p>
+<p>问题在于，缓存一致性按整行管理。两边各改各的计数器，却都得先取得这一行的写权限，于是反复使对方的副本失效，并在核心之间传输数据。这就叫<strong>假共享 False Sharing</strong>：变量没共享，缓存行却共享了。</p>
 <p>可行的改善包括先使用线程私有累加器、最后合并，或者根据实际缓存行布局进行对齐和填充。随便增加几个字节不一定能解决问题，关键是让频繁写入的数据不再落入同一缓存行，同时也要考虑填充增加的空间开销。</p>
 <h3 id="包含型与排除型缓存"><a href="#包含型与排除型缓存" class="headerlink" title="包含型与排除型缓存"></a>包含型与排除型缓存</h3><p>多级缓存还有一个相关但不同的设计选择：不同层之间允许保留哪些重复副本？</p>
 <ul>
@@ -984,7 +983,7 @@ mjx-container[display="true"] + br {
 <li><strong>排除型 Exclusive</strong>：指定层之间尽量保持互斥的块集合，用于减少重复存储。</li>
 <li><strong>非包含型 Non-inclusive</strong>：不要求包含关系，也不必要求完全不重叠。</li>
 </ul>
-<p>包含关系描述不同层存放哪些块，MESI 等协议描述副本的读写状态。分析缓存行为时，分别确认这两方面的规则，再追踪一次访问如何影响各层和各个核心。</p>
+<p>例如，缓存可以在 L1、L2 之间采用包含关系，同时用 MESI 协调不同核心持有的副本。前者规定块保存在哪些层，后者规定读写时副本如何改变状态。</p>
 <hr>
 <h2 id="把线程、SIMD-和缓存优化结合起来"><a href="#把线程、SIMD-和缓存优化结合起来" class="headerlink" title="把线程、SIMD 和缓存优化结合起来"></a>把线程、SIMD 和缓存优化结合起来</h2><p>回到前两章的矩阵乘法，我们已经可以按行划分工作：让不同线程负责 C 的不同输出行，每个线程内部再使用缓存分块或 SIMD。</p>
 <p>下面先给出容易检查正确性的标量版本。假设 A、B、C 是互不重叠的行优先 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 600 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n\times n"><g data-mml-node="mi" data-latex="n"><path data-c="1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"></path></g></g></g></svg><mjx-break size="3"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="3.62ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1600.2 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n\times n"><g data-mml-node="mo" data-latex="\times"><path data-c="D7" d="M630 32C630 39 628 44 623 49L422 250L623 451C628 456 630 461 630 468C630 481 620 491 607 491C600 491 595 489 590 484L389 283L188 484C183 489 178 491 171 491C158 491 148 481 148 468C148 461 150 456 155 451L356 250L155 49C150 44 148 39 148 32C148 19 158 9 171 9C178 9 183 11 188 16L389 217L590 16C595 11 600 9 607 9C620 9 630 19 630 32Z"></path></g><g data-mml-node="mi" data-latex="n" transform="translate(1000.2,0)"><path data-c="1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"></path></g></g></g></svg></mjx-container> 数组，下标计算不溢出：</p>
@@ -992,10 +991,9 @@ mjx-container[display="true"] + br {
 
 <p>每个线程只写自己负责的输出行，<code>cij</code> 是循环内的局部临时量；共享的 A、B 则由各线程只读访问。这样，各线程可以独立计算。这个版本直接覆盖 C 的每个元素，调用前无需清零。</p>
 <p>如果改为让多个线程分担同一个输出元素的不同 <code>k</code> 段，再同时执行 <code>c[i*n+j] += ...</code>，就又回到了共享累加的问题，需要归约或其它正确的合并方式。<strong>通常先选择不会争写输出的分工方式，比事后给所有写入加锁更容易理解，也更可能获得性能收益。</strong></p>
-<p>性能测试时，可以用 <code>omp_get_wtime()</code> 在同一线程上记录开始和结束时间，先比较计算结果，再比较耗时。保持输入、编译选项和统计范围一致，并分别观察不同线程数；小矩阵、带宽瓶颈、负载不均衡或假共享，都可能让增加线程无法继续提速。</p>
+<p>读者可以用 <code>omp_get_wtime()</code> 测一下这个版本，在同一线程上记录开始和结束时间。先确认结果正确，再比较相同输入和编译选项下的耗时。若线程翻倍后反而慢了，也很正常：矩阵太小、带宽不足或工作分配不均，都可能抵消并行的收益。</p>
 <hr>
-<p>这一章把线程级并行的软件和硬件两面连了起来：OpenMP 表达怎样分工，归约和同步保证共享数据正确，原子指令提供底层支持，而多核、SMT 和缓存一致性决定这些工作如何真正执行。建议读者先运行积分归约和矩阵乘法，改变线程数观察结果与时间，再解释为什么“结果正确”和“执行更快”需要分别验证。</p>
-<p>接下来，我们将进一步看看管理这些执行资源的操作系统，介绍启动流程、中断与异常，理解硬件如何把控制权交给系统软件，以及系统软件如何让程序继续运行。</p>
+<p>这一章我们让多个线程一起工作，但它们具体什么时候运行、等设备时又该怎么办，还需要操作系统安排。下一章就从开机启动开始，介绍操作系统与中断异常。</p>
 <hr>
 <p><a href="https://aaaaa114514-1.github.io/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">回到目录</a> </p>
 
@@ -1012,7 +1010,7 @@ mjx-container[display="true"] + br {
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 10:31:28
+                    :</strong> 2026-12-05 17:50:07
             </li>
         
         <li>
@@ -1114,11 +1112,11 @@ mjx-container[display="true"] + br {
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 52 篇文章
+                        共撰写了 53 篇文章
                     </span>
                     
                         <span>
-                            共 142.9k 字
+                            共 146.8k 字
                         </span>
                     
                 </p>

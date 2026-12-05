@@ -773,7 +773,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">52</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">53</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -802,6 +802,86 @@ mjx-container[display="true"] + br {
                 
                 <div class="flex flex-col gap-5 px-7 pb-7 pt-7">
                     <h3 class="home-article-title">
+                        <a href="/2026/12/05/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%E7%B3%BB%E5%88%97/CS110%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%EF%BC%9ACS110_%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84_16/">
+                            CS110 计算机体系结构 16 虚拟内存
+                        </a>
+                    </h3>
+
+                    <div class="home-article-content markdown-body">
+                        
+                            
+                            上一章说到，访存发生页故障时，操作系统可以处理好问题，再回来执行同一条指令。一次普通的内存读取为什么会这么复杂？这一章我们介绍虚拟内存 Virtual Memory，从程序使用的地址开始，看看数据究竟存在哪里。
+
+为什么需要虚拟内存？进程的地址空间假设两个程序都把数据放在 0x1000。如果这个地址直接指向物理内存的同一位置，它们就会互相覆盖。我们当然可以给两个程序各安排一段不同的地址，但每...
+                        
+                    </div>
+
+                    <div class="home-article-meta-info-container">
+    <div class="home-article-meta-info">
+        <span><i class="fa-solid fa-calendars"></i>&nbsp;
+            <span class="home-article-date" data-date="Sat Dec 05 2026 17:00:00 GMT+0800">
+                
+                    2026-12-05
+                
+            </span>
+        </span>
+        
+            <span class="home-article-category">
+                <i class="fa-solid fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/">零基础速通</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">CS110 计算机体系结构</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+        
+        
+            <span class="home-article-tag">
+                <i class="fa-solid fa-tags"></i>&nbsp;
+                <ul>
+                    
+                        <li>
+                            
+                            <a href="/tags/0-Start-Learning/">0_Start_Learning</a>&nbsp;
+                        </li>
+                    
+                </ul>
+            </span>
+        
+    </div>
+
+    <a href="/2026/12/05/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%E7%B3%BB%E5%88%97/CS110%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%EF%BC%9ACS110_%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84_16/">阅读全文<span class="seo-reader-text">CS110 计算机体系结构 16 虚拟内存</span>&nbsp;<i class="fa-solid fa-angle-right"></i></a>
+</div>
+
+                </div>
+            </li>
+        
+            <li class="home-article-item">
+
+                
+
+                
+
+                
+                <div class="flex flex-col gap-5 px-7 pb-7 pt-7">
+                    <h3 class="home-article-title">
                         <a href="/2026/12/03/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%E7%B3%BB%E5%88%97/CS110%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%EF%BC%9ACS110_%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84_15/">
                             CS110 计算机体系结构 15 操作系统、中断与异常
                         </a>
@@ -810,8 +890,9 @@ mjx-container[display="true"] + br {
                     <div class="home-article-content markdown-body">
                         
                             
-                            前面我们从指令集一直讲到多核处理器，已经知道硬件怎样执行指令、访问数据，以及让多个线程共同工作。不过，还有几个问题没有回答：刚按下电源时，CPU 到哪里找第一条指令？程序需要读键盘、写文件时，谁来控制设备？如果某条指令无法正常执行，流水线又该怎么办？
-这些问题把我们带到了硬件与系统软件的交界处。这一章我们介绍操作系统、启动流程、输入输出，以及中断和异常，理解程序怎样把控制权交给系统，又怎样继...
+                            前面几章，我们搭出了 CPU，也让多个线程一起运行了。不过，一台电脑开机以后，最先执行的是什么？程序要读键盘、写文件时，又是谁来操作这些设备？这一章我们介绍操作系统，以及它与硬件之间的中断和异常机制。
+
+操作系统 Operating System谁来管理整台计算机？如果一台机器只跑一个简单程序，可以让这个程序直接操作硬件。但我们平时会同时开浏览器、编辑器和播放器，总得有人安排它们什么时候用 ...
                         
                     </div>
 
@@ -890,9 +971,9 @@ mjx-container[display="true"] + br {
                         
                             
                             上一章我们介绍了 SIMD，让一条指令对多个数据执行相同的操作。但如果不同部分的工作并不完全相同，或者我们希望让多个核心一起计算，就需要把工作分给多个线程。
-这看起来像是把一份工作交给几个人分别完成。不过，几个人如果同时修改同一本账本，就可能有人刚写下结果，另一个人又拿着旧账把它覆盖了。因此，这一章除了介绍如何并行，还要解决怎样保证结果正确的问题，最后再看看多核和缓存如何支持这些操作。
+多个线程各算各的数据，通常比较省心；一旦同时修改同一个变量，事情就复杂了，连 sum += a[i] 都可能算错。这一章先用 OpenMP 写并行程序，再讨论同步和原子操作，最后看看多核缓存怎样配合这些访问。
 
-线...
+线程与分叉合并模型线程 ...
                         
                     </div>
 
@@ -970,8 +1051,10 @@ mjx-container[display="true"] + br {
                     <div class="home-article-content markdown-body">
                         
                             
-                            在前面的章节中，我们使用流水线、多发射和缓存，让 CPU 尽量少等待、多做一些有效工作。但是，如果我们希望继续提高性能，除了把一个任务执行得更快，也可以尝试把工作分给更多硬件，同时处理。
-听起来很合理：一个人做需要 10 分钟，十个人一起做，是不是就只需要 1 分钟？如果任务是给十间独立的教室打扫卫生，或许可以；如果任务是按照步骤做一道菜，最后的装盘必须等前面炒完，显然就没有这么简单了。这一...
+                            前面几章一直在改进一个核心的执行效率。接下来，我们试着让更多硬件一起计算：多放几个执行单元，或者让几个核心共同处理一个任务。
+不过，硬件数量翻倍，程序就一定快一倍吗？我们先用阿姆达尔定律算一算，再介绍 SIMD，看看一条指令怎样同时处理多个数据。
+
+并行 Parallelism在哪个层次同时工作？并行并不只发生在多核 CPU 中。从一个核心内部，到整台计算机，再到由很多计算机组成的数据中心，...
                         
                     </div>
 
@@ -1049,10 +1132,10 @@ mjx-container[display="true"] + br {
                     <div class="home-article-content markdown-body">
                         
                             
-                            在上一章中，我们介绍了缓存的基本结构，以及两种不同的存储安排：全相联允许一个块放在任意一行，灵活但查找比较复杂；直接映射只允许放在唯一的一行，简单但容易发生冲突。最后我们留下了一个问题：能不能在这两者之间取一个折中？
-当然可以。这一章我们先介绍组相联缓存，再来回答另一个同样重要的问题：缓存到底能让访存快多少？最后，我们会回到程序代码，看看如何让自己的程序更好地利用这些硬件。
+                            上一章的两种映射方式各有取舍：全相联允许到处放，查找起来麻烦；直接映射只给一个位置，又容易反复冲突。我们可以折中一下：先规定一个范围，再允许块在这个范围内选位置。这就是组相联。
+这一章先介绍它的结构，再计算平均访存时间。最后，我们回到 C 代码，看看同一个矩阵乘法怎样写才能更好地利用缓存。
 
-组相联缓存 S...
+组相联缓存 Set-Associative Cache组与路我们把缓存中的行分成若干个组 Set，规...
                         
                     </div>
 
@@ -1130,8 +1213,10 @@ mjx-container[display="true"] + br {
                     <div class="home-article-content markdown-body">
                         
                             
-                            在前两章中，我们通过流水线、多发射等方法，让 CPU 能在同一段时间里处理更多指令。但是，这些改进有一个前提：需要的数据已经准备好了。如果 ALU 已经准备开始计算，操作数却还在内存里排队，那么增加再多的执行单元，也只能一起等着。
-之前画数据通路时，我们把数据内存 Dmem 画成一个方框，让访存占用一个阶段。实际主存的访问延迟往往远高于寄存器，可能跨越多个 CPU 周期。接下来，我们就从这个...
+                            前两章里，我们一直在想办法让 CPU 多执行几条指令。不过还有一个问题：CPU 算得快，内存能否及时把数据送过来？
+之前画数据通路时，我们把 Dmem 的访问安排在一个阶段里。实际主存访问往往需要多个 CPU 周期。要减少这段等待，就需要在 CPU 与主存之间加入更快的存储器，也就是本章介绍的缓存。
+
+多级存储 Memory Hierarchy既然主存太慢，直接换成更快的存储器行不行？技术上...
                         
                     </div>
 
@@ -1210,7 +1295,9 @@ mjx-container[display="true"] + br {
                         
                             
                             在上一章中，我们把一个单周期 CPU 改造成了流水线 CPU，让不同指令的不同阶段同时执行。理想情况下，流水线填满后，每个周期都能完成一条指令，平均每条指令需要的周期数  接近 1。
-那么，能不能比这更快一点，在同一个周期开始执行多条指令？答案当然是可以的。不过，前面我们为了让指令之间不互相干扰，已经处理了不少冲突；现在把它们放到同一个周期里，问题只会更多。这一章我们就来讨论多发射 Mult...
+上一章解决了不同阶段同时工作的问题，接下来我们再往前走一步：如果多准备一些执行单元，能不能让同一个周期里有两条指令开始执行？这就是本章要介绍的多发射 Multi-issue。
+
+从单发射到多发射之前讨论的 CP...
                         
                     </div>
 
@@ -1289,7 +1376,9 @@ mjx-container[display="true"] + br {
                         
                             
                             在上一章中，我们详细地讨论了如何搭建一个 RISC-V 的 CPU。按照这种方法搭建出来的 CPU 确实可以正常发挥功能，但是性能无法达到硬件该有的水平。
-回顾一下，一条指令从取出到执行结束，需要依次经过好几个部分：读取指令时，ALU 还在等操作数；ALU 算出结果时，指令内存又已经闲下来了。我们花了这么多功夫搭出来的电路，总不能让它们轮流摸鱼吧？这一章我们就来讨论如何让不同部分同时工作，提...
+我们不妨再看一眼上一章的数据通路：取指令时，ALU 还没开始计算；等到 ALU 算完，取指令的电路又闲下来了。既然各部分用在不同的时间，能否趁 ALU 计算时，就把下一条指令读进来？这一章介绍的流水线，就是从这里开始改进的。
+
+性能铁律 ...
                         
                     </div>
 
@@ -1497,85 +1586,6 @@ mjx-container[display="true"] + br {
                 </div>
             </li>
         
-            <li class="home-article-item">
-
-                
-
-                
-
-                
-                <div class="flex flex-col gap-5 px-7 pb-7 pt-7">
-                    <h3 class="home-article-title">
-                        <a href="/2026/08/26/%E9%A1%B9%E7%9B%AE/P@ssw0rd/P@ssw0rd%EF%BC%9A%E6%9C%AC%E5%9C%B0%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/">
-                            P@ssw0rd：本地密码管理器
-                        </a>
-                    </h3>
-
-                    <div class="home-article-content markdown-body">
-                        
-                            
-                            仓库放开头：Passw0rd: A local, offline-first password manager for Windows. Keep your passwords securely stored on your own device. 
-本地用 .txt 存储密码很长时间了，但是一直有格式问题和显示问题，终究只能当作临时措施来使用。刚好，最近正在探索 Deepseek 官方新发...
-                        
-                    </div>
-
-                    <div class="home-article-meta-info-container">
-    <div class="home-article-meta-info">
-        <span><i class="fa-solid fa-calendars"></i>&nbsp;
-            <span class="home-article-date" data-date="Wed Aug 26 2026 09:00:00 GMT+0800">
-                
-                    2026-08-26
-                
-            </span>
-        </span>
-        
-            <span class="home-article-category">
-                <i class="fa-solid fa-folders"></i>&nbsp;
-            <ul>
-                
-                
-                    
-                        
-                        <li>
-                            <a href="/categories/%E9%A1%B9%E7%9B%AE/">项目</a>&nbsp;
-                        </li>
-                    
-                    
-                
-                    
-                        
-                            <li>></li>
-                        
-                        <li>
-                            <a href="/categories/%E9%A1%B9%E7%9B%AE/P-ssw0rd%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/">P@ssw0rd密码管理器</a>&nbsp;
-                        </li>
-                    
-                    
-                
-            </ul>
-        </span>
-        
-        
-            <span class="home-article-tag">
-                <i class="fa-solid fa-tags"></i>&nbsp;
-                <ul>
-                    
-                        <li>
-                            
-                            <a href="/tags/Projects/">Projects</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            </span>
-        
-    </div>
-
-    <a href="/2026/08/26/%E9%A1%B9%E7%9B%AE/P@ssw0rd/P@ssw0rd%EF%BC%9A%E6%9C%AC%E5%9C%B0%E5%AF%86%E7%A0%81%E7%AE%A1%E7%90%86%E5%99%A8/">阅读全文<span class="seo-reader-text">P@ssw0rd：本地密码管理器</span>&nbsp;<i class="fa-solid fa-angle-right"></i></a>
-</div>
-
-                </div>
-            </li>
-        
     </ul>
 
     <div class="home-paginator px-7 py-5">
@@ -1606,11 +1616,11 @@ mjx-container[display="true"] + br {
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 52 篇文章
+                        共撰写了 53 篇文章
                     </span>
                     
                         <span>
-                            共 142.9k 字
+                            共 146.8k 字
                         </span>
                     
                 </p>

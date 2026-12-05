@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-11-29T08:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T02:31:28.867Z">
+<meta property="article:modified_time" content="2026-12-05T09:50:07.962Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">52</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">53</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 10:31:28</span>
-            <span class="mobile">2026-12-05 10:31:28</span>
+            <span class="desktop">2026-12-05 17:50:07</span>
+            <span class="mobile">2026-12-05 17:50:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -772,12 +772,12 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>5.3k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>5.1k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>18 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>17 分钟</span>
         </span>
     
     
@@ -797,7 +797,7 @@ mjx-container[display="true"] + br {
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
 			<p>在上一章中，我们详细地讨论了如何搭建一个 RISC-V 的 CPU。按照这种方法搭建出来的 CPU 确实可以正常发挥功能，但是性能无法达到硬件该有的水平。</p>
-<p>回顾一下，一条指令从取出到执行结束，需要依次经过好几个部分：读取指令时，ALU 还在等操作数；ALU 算出结果时，指令内存又已经闲下来了。我们花了这么多功夫搭出来的电路，总不能让它们轮流摸鱼吧？这一章我们就来讨论如何让不同部分同时工作，提高整个 CPU 的执行效率。</p>
+<p>我们不妨再看一眼上一章的数据通路：取指令时，ALU 还没开始计算；等到 ALU 算完，取指令的电路又闲下来了。既然各部分用在不同的时间，能否趁 ALU 计算时，就把下一条指令读进来？这一章介绍的流水线，就是从这里开始改进的。</p>
 <hr>
 <h2 id="性能铁律-Iron-Law-of-Performance"><a href="#性能铁律-Iron-Law-of-Performance" class="headerlink" title="性能铁律 Iron Law of Performance"></a>性能铁律 Iron Law of Performance</h2><p>在开始改进之前，我们应该先确定一件事情：怎样衡量一个 CPU 的性能？我们经常听到一个 CPU 的主频有多少 GHz，但是只比较主频显然是不够的——如果一个 CPU 的时钟频率是另一个的两倍，但是完成相同工作需要的周期数也是两倍，那么它们的执行时间并没有区别。</p>
 <p>在本课程讨论的范围内，我们暂时忽略 I/O 等开销，只考虑 CPU 执行程序所需要的时间。这个时间可以拆成以下三项的乘积：</p>
@@ -810,8 +810,8 @@ mjx-container[display="true"] + br {
 </ul>
 <p>这个公式被称为性能铁律，本质上就是把单位约掉以后，剩下的恰好是“每个程序执行的时间”。**比较性能时，我们看的是这三个因素的乘积。**例如，C.A.L.L. 那一章介绍的编译优化可能减少实际执行的指令数；CPU 的电路设计则会影响时钟周期，以及平均每条指令需要的周期数。</p>
 <hr>
-<h2 id="流水线-Pipeline"><a href="#流水线-Pipeline" class="headerlink" title="流水线 Pipeline"></a>流水线 Pipeline</h2><h3 id="五级流水线"><a href="#五级流水线" class="headerlink" title="五级流水线"></a>五级流水线</h3><p>回到刚才的问题：我们能不能让 CPU 中的不同部分同时工作？当然可以。想象一下食堂的打饭窗口：前一个同学已经去盛汤了，后一个同学就可以开始打饭，没有必要等前一个同学端着餐盘坐下来，才让下一个人进入食堂。这样，每个人依然要走完所有步骤，但是整个食堂接待同学的速度会快很多。</p>
-<p>CPU 中的流水线也是相同的道理。我们把上一章中的指令执行过程分成五个阶段：</p>
+<h2 id="流水线-Pipeline"><a href="#流水线-Pipeline" class="headerlink" title="流水线 Pipeline"></a>流水线 Pipeline</h2><h3 id="五级流水线"><a href="#五级流水线" class="headerlink" title="五级流水线"></a>五级流水线</h3><p>所谓流水线，就是让不同指令错开时间，分别使用 CPU 的不同部分。比如第一条指令读完寄存器、进入 ALU 后，第二条就可以开始读寄存器，无需等第一条全部执行完。工厂流水线也是类似的安排：前一件产品进入下一道工序，空出来的设备便可以加工后一件。</p>
+<p>按照上一章的数据通路，我们把指令执行分成五个阶段：</p>
 <ul>
 <li><strong>IF</strong>：取指令 Instruction Fetch，从指令内存中读取当前 PC 对应的指令。</li>
 <li><strong>ID / DEC</strong>：译码 Instruction Decode，解析指令、读取寄存器组中的操作数，并生成控制信号。</li>
@@ -829,7 +829,7 @@ mjx-container[display="true"] + br {
 <p>在每个时钟上升沿，各级流水线寄存器同时接收前一级的结果。这样，在接下来的一个周期里，每个阶段都有自己稳定的输入，前一级就可以放心处理下一条指令了。</p>
 <p>这里有一个容易忽略的问题：需要跟着指令往后传的不只是运算结果，还有<strong>寄存器编号和控制信号</strong>。比如，第一条指令执行到 WB 时，ID 阶段已经在处理第四条指令了，如果这时直接拿 ID 阶段解析出的 <code>rd</code> 来写回，显然就写错地方了。因此，<code>rd</code>、<code>reg_en</code> 等信息也需要逐级保存，一直送到真正使用它们的阶段。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-14_09-47-13.png" alt="Snipaste_2026-04-14_09-47-13"></p>
-<p>上图看上去有点复杂，其实就是上一章的数据通路加上了几排流水线寄存器。读者可以挑一条 <code>add</code> 指令，沿着图中的路径追踪它的操作数、运算结果和 <code>rd</code> 分别去了哪里，就会发现这些线各有各的用处。</p>
+<p>上图的连线虽然多了不少，主体仍然是上一章的数据通路。我们拿 <code>add</code> 对照着看：操作数从 <code>ID/EX</code> 送入 ALU，结果经过 <code>EX/MEM</code>、<code>MEM/WB</code>，最后写回寄存器组。目标寄存器编号 <code>rd</code> 也跟着往后传，否则到了写回时，就只剩一个不知道该存到哪里的结果了。</p>
 <p>另外，还记得上一章中 R-Type 不需要访问数据内存吗？在这里，它经过 MEM 阶段时，只把运算结果通过流水线寄存器继续向后传递。<code>sw</code> 到达 WB 阶段时，也只需关闭寄存器写入。<strong>这个简单设计让所有指令按统一的五级节奏前进，在用不到的阶段关闭相应功能。</strong></p>
 <h3 id="流水线的性能"><a href="#流水线的性能" class="headerlink" title="流水线的性能"></a>流水线的性能</h3><p>现在我们来计算一下，这样的改进到底能快多少。暂时忽略流水线寄存器的开销，并假设各阶段可以正常同时工作，没有额外等待。</p>
 <p>对于上一章的单周期 CPU，一个周期必须容得下最长的指令执行路径；在这里，以经过全部五个阶段的加载指令为例，最小时钟周期为：</p>
@@ -849,14 +849,14 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <p>为什么不是 5 倍？因为流水线刚开始时还没有填满，最后也需要让剩下的指令走完。一般来说，理想的 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="k"><g data-mml-node="mi" data-latex="k"><path data-c="1D458" d="M409 353C409 327 423 314 450 314C485 314 508 345 508 379C508 418 476 445 437 445C392 445 344 415 291 356C250 311 217 282 190 269L291 679C289 688 287 694 274 694C242 694 166 685 154 684C139 682 132 675 132 660C132 650 141 645 159 645C178 645 204 646 204 632L59 43C56 32 55 25 55 21C55 0 66-11 87-11C104-11 117-3 124 12C129 21 147 92 179 226C231 221 286 196 286 146C286 131 279 101 279 91C279 34 316-11 373-11C431-11 470 41 490 145C490 154 485 159 475 159C466 159 460 152 457 138C435 59 408 19 375 19C357 19 348 33 348 61C348 77 360 131 360 147C360 204 314 239 221 253C244 269 270 292 298 322C326 352 346 371 359 382C386 404 412 415 435 415C445 415 453 413 459 409C432 404 409 379 409 353Z"></path></g></g></g></svg></mjx-container> 级流水线执行 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="1.025ex" role="img" focusable="false" viewBox="0 -442 600 453"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n"><g data-mml-node="mi" data-latex="n"><path data-c="1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"></path></g></g></g></svg></mjx-container> 条指令需要 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="1.357ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 600 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n+k-1"><g data-mml-node="mi" data-latex="n"><path data-c="1D45B" d="M537 137C514 58 481 18 440 18C427 18 420 28 420 47C420 61 426 84 438 115C478 224 498 296 498 333C498 403 451 442 381 442C322 442 271 416 230 363C222 407 187 442 136 442C80 442 58 390 44 345C34 313 29 294 29 287C29 278 34 273 45 273C50 273 53 274 56 276C61 285 64 292 65 299C83 375 106 413 133 413C151 413 160 399 160 371C160 358 155 331 144 290L87 63C84 50 78 24 78 19C78-1 89-11 111-11C130-11 144-1 151 19C153 24 159 49 170 92L191 181L221 295C232 318 249 341 270 365C299 397 335 413 378 413C411 413 427 391 427 348C427 310 406 234 363 120C356 102 353 87 353 74C353 25 390-11 438-11C482-11 517 14 542 64C561 104 571 131 571 144C571 153 566 158 555 158C552 158 537 149 537 137Z"></path></g></g></g></svg><mjx-break size="3"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="3.442ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1521.2 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n+k-1"><g data-mml-node="mo" data-latex="+"><path data-c="2B" d="M698 274L413 274L413 559C413 575 405 583 389 583C373 583 365 575 365 559L365 274L80 274C64 274 56 266 56 250C56 234 64 226 80 226L365 226L365-59C365-75 373-83 389-83C405-83 413-75 413-59L413 226L698 226C714 226 722 234 722 250C722 263 711 274 698 274Z"></path></g><g data-mml-node="mi" data-latex="k" transform="translate(1000.2,0)"><path data-c="1D458" d="M409 353C409 327 423 314 450 314C485 314 508 345 508 379C508 418 476 445 437 445C392 445 344 415 291 356C250 311 217 282 190 269L291 679C289 688 287 694 274 694C242 694 166 685 154 684C139 682 132 675 132 660C132 650 141 645 159 645C178 645 204 646 204 632L59 43C56 32 55 25 55 21C55 0 66-11 87-11C104-11 117-3 124 12C129 21 147 92 179 226C231 221 286 196 286 146C286 131 279 101 279 91C279 34 316-11 373-11C431-11 470 41 490 145C490 154 485 159 475 159C466 159 460 152 457 138C435 59 408 19 375 19C357 19 348 33 348 61C348 77 360 131 360 147C360 204 314 239 221 253C244 269 270 292 298 322C326 352 346 371 359 382C386 404 412 415 435 415C445 415 453 413 459 409C432 404 409 379 409 353Z"></path></g></g></g></svg><mjx-break size="3"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="3.394ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 1500.2 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="n+k-1"><g data-mml-node="mo" data-latex="-"><path data-c="2212" d="M698 270L80 270C64 270 56 263 56 250C56 237 64 230 80 230L698 230C714 230 722 237 722 250C722 262 710 270 698 270Z"></path></g><g data-mml-node="mn" data-latex="1" transform="translate(1000.2,0)"><path data-c="31" d="M269 666C228 624 168 603 89 603L89 564C141 564 184 572 217 588L217 82C217 64 213 52 204 47C195 42 170 39 130 39L95 39L95 0C120 2 174 3 257 3C340 3 394 2 419 0L419 39L384 39C343 39 318 42 310 47C302 52 297 64 297 82L297 636C297 660 295 666 269 666Z"></path></g></g></g></svg></mjx-container> 个周期，指令数越多，开始和结束时的影响越小。在各阶段延迟相等且忽略寄存器开销的前提下，加速比才会逐渐接近 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.025ex;" xmlns="http://www.w3.org/2000/svg" width="1.179ex" height="1.595ex" role="img" focusable="false" viewBox="0 -694 521 705"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="k"><g data-mml-node="mi" data-latex="k"><path data-c="1D458" d="M409 353C409 327 423 314 450 314C485 314 508 345 508 379C508 418 476 445 437 445C392 445 344 415 291 356C250 311 217 282 190 269L291 679C289 688 287 694 274 694C242 694 166 685 154 684C139 682 132 675 132 660C132 650 141 645 159 645C178 645 204 646 204 632L59 43C56 32 55 25 55 21C55 0 66-11 87-11C104-11 117-3 124 12C129 21 147 92 179 226C231 221 286 196 286 146C286 131 279 101 279 91C279 34 316-11 373-11C431-11 470 41 490 145C490 154 485 159 475 159C466 159 460 152 457 138C435 59 408 19 375 19C357 19 348 33 348 61C348 77 360 131 360 147C360 204 314 239 221 253C244 269 270 292 298 322C326 352 346 371 359 382C386 404 412 415 435 415C445 415 453 413 459 409C432 404 409 379 409 353Z"></path></g></g></g></svg></mjx-container>。</p>
 <p>每条指令都走了 5 个周期，理想五级流水线的 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 仍能接近 1，原因就在于这些周期彼此重叠。<mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 用<strong>整段执行的总周期数除以完成的指令数</strong>；流水线填满后，每多执行一条指令，理想情况下只多花一个周期。</p>
 <hr>
-<h2 id="冲突-Hazard"><a href="#冲突-Hazard" class="headerlink" title="冲突 Hazard"></a>冲突 Hazard</h2><p>到这里，我们的流水线看上去已经能正常工作了。但是，刚才的讨论反复出现一个词：“理想”。实际的指令之间会争用硬件，也会依赖前面指令的结果，还有跳转这样的操作会改变后面到底应该执行什么。这些让指令不能按照预定节奏正常执行的情况，被称为冲突 Hazard。接下来我们分三类讨论。</p>
+<h2 id="冲突-Hazard"><a href="#冲突-Hazard" class="headerlink" title="冲突 Hazard"></a>冲突 Hazard</h2><p>刚才算性能时，我们假设各阶段都能正常工作。实际运行却没这么顺利：两条指令可能同时要用同一份硬件，后面的指令可能等着前面的结果，分支还可能改变取指方向。这些影响流水线正常执行的情况称为冲突 Hazard，我们分别来看。</p>
 <h3 id="结构冲突-Structural-Hazard"><a href="#结构冲突-Structural-Hazard" class="headerlink" title="结构冲突 Structural Hazard"></a>结构冲突 Structural Hazard</h3><p>结构冲突，就是同一个周期里，有多条指令想使用同一份硬件，而硬件又无法同时满足这些要求。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-16_08-36-55.png" alt="Snipaste_2026-04-16_08-36-55"></p>
-<p>看图中的红叉：第四个周期里，第一条指令在 MEM 阶段访问数据内存，第四条指令在 IF 阶段读取指令。如果两者共用一个每次只能处理一个访问的内存端口，就会发生冲突。现在你应该能理解，为什么上一章要把指令内存 Imem 和数据内存 Dmem 分开了——我们需要让它们能被同时访问。</p>
+<p>图中红叉对应第四个周期：第一条指令在 MEM 阶段访问数据内存，第四条指令在 IF 阶段读取指令。如果两者共用一个只能处理一次访问的端口，就会发生冲突。上一章把 Imem 和 Dmem 分开，就是为了支持这两次同时发生的访问。</p>
 <p>再看黑叉：第五个周期里，第一条指令在 WB 阶段写寄存器组，第四条指令在 ID 阶段读寄存器组。这里常用的解决方法是让寄存器组在<strong>前半个周期写入，后半个周期读出</strong>，这样既能错开操作，也允许后面的指令在同一周期读到刚写入的值。这也就是前面几张图里，寄存器组总有一半被涂成蓝色的原因。</p>
 <p>所以，结构冲突最直接的解决方法是修改硬件，提供足够的访问能力。如果硬件实在无法支持，就只能让其中一条指令等一等。这样的等待被称为停顿 Stall，它会让后面的某一级暂时没有有效指令可做，形成一个<strong>气泡 Bubble</strong>。气泡的效果类似于一条什么也不做的 <code>nop</code> 指令，不过它也可以由硬件关闭相应的写入控制信号来实现，不一定真的需要在代码中写一条 <code>nop</code>。</p>
 <p>停顿时，等待中的指令留在原地，更早进入流水线、能够继续执行的指令仍然向后推进。等待留下的气泡会减少这段时间内完成的指令数，使实际 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 增大。</p>
-<h3 id="数据冲突-Data-Hazard"><a href="#数据冲突-Data-Hazard" class="headerlink" title="数据冲突 Data Hazard"></a>数据冲突 Data Hazard</h3><p>相比于“硬件不够用”，更常见的问题是“我要用的值还没有算好”。例如以下三条指令：</p>
+<h3 id="数据冲突-Data-Hazard"><a href="#数据冲突-Data-Hazard" class="headerlink" title="数据冲突 Data Hazard"></a>数据冲突 Data Hazard</h3><p>硬件够用以后，数据也得及时准备好。看看下面三条指令，第三条就需要用到前两条的结果：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">add x1, x2, x3</span><br><span class="line">add x4, x5, x6</span><br><span class="line">add x7, x1, x4</span><br></pre></td></tr></table></figure></div>
 
 <p>按照程序的逻辑，第三条指令应该使用前两条指令更新后的 <code>x1</code> 和 <code>x4</code>。但是，把它们直接放进流水线，会发生什么？</p>
@@ -865,10 +865,10 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <p>这种“前面的指令要写，后面的指令要读”的依赖被称为<strong>写后读 Read After Write，简称 RAW</strong>。除此之外，还有读后写 WAR、写后写 WAW；不过在本章讨论的简单、按序执行的五级流水线中，寄存器的读取和写回顺序是固定的，后两种不会像 RAW 一样造成问题，在此不展开介绍。</p>
 <h4 id="停顿与数据前推"><a href="#停顿与数据前推" class="headerlink" title="停顿与数据前推"></a>停顿与数据前推</h4><p>最容易想到的解决办法还是等：让第三条指令等到前两条写回以后再读取操作数，中间插入气泡。这样一定能保证结果正确，但是会浪费本来可以用来计算的周期。</p>
 <p>其实，<code>add</code> 在 EX 阶段就已经算出了结果，后面的 MEM、WB 主要负责传递和写回。如果把这个结果提前接给后面的 ALU，就能省去等待写回的时间。</p>
-<p>当然可以，这就是<strong>数据前推 Forwarding，也叫旁路 Bypass</strong>。我们在 ALU 输入前增加 MUX，让它不仅能使用 ID 阶段读出的操作数，还能选择前面指令已经计算好的结果：</p>
+<p>这种提前传递结果的方法称为<strong>数据前推 Forwarding，也叫旁路 Bypass</strong>。我们在 ALU 输入前增加 MUX，用于选择 ID 阶段读出的操作数或前面指令已经算出的结果：</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-16_08-54-38.png" alt="Snipaste_2026-04-16_08-54-38"></p>
 <p>具体地说，ALU 的操作数可以来自 <code>ID/EX</code> 流水线寄存器中的正常输入，也可以来自 <code>EX/MEM</code> 或 <code>MEM/WB</code> 流水线寄存器中保存的前面指令的结果。这里新增的 <code>op1_src</code>、<code>op2_src</code> 控制信号，就是用来选择这些来源的。（上图英文说明中，正常输入来源写成了 <code>EX/MEM</code>，此处应为 <code>ID/EX</code>，读者注意区分。）</p>
-<p>控制器通过比较当前指令的 <code>rs1</code>、<code>rs2</code> 与前面指令的 <code>rd</code>，判断是否需要前推。参与比较的前序指令应当确实写入寄存器，且 <code>rd</code> 为非零寄存器；读取 <code>x0</code> 时始终使用 0。如果前面两条指令都要写同一个寄存器，则选择离当前指令更近的那条结果，它才是程序顺序中最新的值。</p>
+<p>控制器会比较当前指令的 <code>rs1</code>、<code>rs2</code> 和前面指令的 <code>rd</code>，检查是不是同一个寄存器。当然，前面的指令得确实有写寄存器的操作，而且目标不是 <code>x0</code>——零寄存器的值始终是 0。若两条前序指令都写同一个寄存器，就选程序顺序中离当前指令更近的结果。</p>
 <p>回到刚才三条 <code>add</code> 的例子：第三条指令在第五个周期进入 EX 时，第一条的结果已经到了 <code>MEM/WB</code>，第二条的结果已经到了 <code>EX/MEM</code>。把这两份结果分别送到 ALU 的两个输入，就不需要等它们全部写回寄存器组了。</p>
 <h4 id="Load-Type-RAW"><a href="#Load-Type-RAW" class="headerlink" title="Load Type RAW"></a>Load Type RAW</h4><p>加载指令的结果产生得更晚，需要单独考虑。把前面的运算指令换成加载指令：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">lw x1, 0(x3)</span><br><span class="line">add x7, x1, x4</span><br></pre></td></tr></table></figure></div>
@@ -880,7 +880,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">lw x1, 0(x3)</span><br><span class="line">nop                 # 等待加载结果</span><br><span class="line">add x7, x1, x4</span><br></pre></td></tr></table></figure></div>
 
 <p>这里用 <code>nop</code> 画出等待的周期。具备冲突检测和停顿功能的 CPU 会由硬件自动插入这段等待，程序员可以照常编写加载及后续指令。</p>
-<p>不过，如果我们恰好有别的事情可以做，为什么要让这个周期空着呢？例如原程序是：</p>
+<p>如果后面还有与加载结果无关的指令，可以把它提前，用这个周期完成其它计算。例如：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">lw x1, 0(x3)</span><br><span class="line">add x7, x1, x4</span><br><span class="line">addi x5, x5, 1</span><br></pre></td></tr></table></figure></div>
 
 <p>其中 <code>addi</code> 与前两条指令没有数据依赖，也不影响它们的访存地址，所以可以把它提前：</p>
@@ -893,7 +893,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 
 <p>如果 <code>x1 == x2</code>，中间两条指令就不应该被执行。但是，在流水线中，等 <code>beq</code> 完成比较、确定是否跳转时，它后面的指令可能已经进入了 IF、ID，甚至更靠后的阶段。如果不作处理，本来应该被跳过的指令就可能修改寄存器，程序自然会出错。这就是控制冲突。</p>
 <p>最保守的解决方法依然是等待：遇到分支指令后，先暂停后续取指，等跳转方向和目标确定后，再从正确的位置继续。这样很容易保证正确，但是循环里往往有很多分支，如果每次都等，流水线的效率就会下降。</p>
-<p>于是，我们有了另一个想法：先猜，猜对了就继续，猜错了再改。这就是<strong>分支预测 Branch Prediction</strong>。</p>
+<p>既然等待会浪费周期，我们也可以先预测跳转结果，按预测地址继续取指，等实际结果出来再检查。这就是<strong>分支预测 Branch Prediction</strong>。预测准确时可以省下等待，预测错误时则需要撤销后面的操作。</p>
 <h4 id="静态预测"><a href="#静态预测" class="headerlink" title="静态预测"></a>静态预测</h4><p>静态预测使用预先确定的规则，例如始终假设条件不成立、不发生跳转，于是继续按照 <code>PC+4</code> 取后面的指令。如果最终发现确实不跳转，刚才的工作就没有白做，可以正常继续。</p>
 <p>如果猜错了，就取消已经进入流水线的错误路径指令，并把 PC 改为正确的跳转目标，重新取指。这个过程叫作<strong>冲刷 Flush</strong>。硬件可以清除这些指令的有效标志或关闭写入控制信号，让它们变成气泡，阻止错误结果写入寄存器或内存。分支之前的指令则继续正常执行。</p>
 <p>也可以设计始终预测跳转的规则，只不过这时还需要及时得到跳转目标地址。无论采用哪种规则，猜错都会付出冲刷和重新取指的代价。具体损失几个周期，取决于分支在第几个阶段才能确定，做题时需要根据给定的数据通路来判断。</p>
@@ -909,11 +909,11 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <blockquote>
 <p>比如，当前状态是 <code>11</code>，我们预测会跳转，但这一次实际没有跳转，那么状态退到 <code>10</code>。下一次仍然预测跳转；如果又一次没有跳转，才会退到 <code>01</code>，改为预测不跳转。</p>
 </blockquote>
-<p>这样的好处是，一次偶然的例外不会立刻推翻之前多次执行积累下来的判断。还记得前面介绍的有限状态机吗？这里其实就是它的一个应用。有兴趣的读者可以把四个状态和“实际跳转 / 不跳转”对应的箭头画出来，整个预测过程就一目了然了。现代 CPU 的分支预测器通常比这个复杂得多，不过在这里，理解根据历史更新预测的思路即可。</p>
+<p>这样，处于强跳转或强不跳转状态时，一次预测失败只会改变强弱，连续两次相反结果才会改变预测方向。这四种状态和对应的更新规则，正好构成前面介绍过的有限状态机。</p>
 <p>无论采用静态还是动态预测，<strong>预测失败后都要取消错误路径上的指令，从正确位置重新执行</strong>。这套恢复机制保证了程序结果正确，预测准确率则决定能节省多少时间。</p>
 <hr>
-<p>到这里，我们就把上一章的单周期 CPU 改造成了一个流水线 CPU，并讨论了它在实际执行中可能遇到的三类冲突。建议读者自己找一小段 RISC-V 代码，逐周期画出每条指令所在的阶段，然后分别尝试加入前推、停顿和分支预测，看看总周期数如何变化。<strong>计算时别忘了题目对寄存器读写时机、前推路径和分支判断阶段的具体规定</strong>，同一段代码在不同硬件上并不一定有相同的答案。</p>
-<p>我们现在理想情况下每个周期可以开始执行一条指令，那么能不能在同一个周期开始执行多条呢？下一章我们将继续讨论多发射 Multi-issue，看看 CPU 还能如何提高执行效率。</p>
+<p>流水线的题目，建议读者画出和前面配图一样的逐周期表格。尤其是前推和停顿，光在脑子里数很容易漏掉一个周期。画图时按题目给出的寄存器读写时机、前推路径和分支判断阶段处理即可。</p>
+<p>现在，我们已经让 CPU 每周期最多开始执行一条指令了。如果再增加一些硬件，能否在同一周期开始执行两条、甚至更多条？下一章我们继续介绍多发射。</p>
 <hr>
 <p><a href="https://aaaaa114514-1.github.io/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">回到目录</a> </p>
 
@@ -930,7 +930,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 10:31:28
+                    :</strong> 2026-12-05 17:50:07
             </li>
         
         <li>
@@ -1032,11 +1032,11 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 52 篇文章
+                        共撰写了 53 篇文章
                     </span>
                     
                         <span>
-                            共 142.9k 字
+                            共 146.8k 字
                         </span>
                     
                 </p>

@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-03T09:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T02:31:28.879Z">
+<meta property="article:modified_time" content="2026-12-05T09:50:07.965Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">52</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">53</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 10:31:28</span>
-            <span class="mobile">2026-12-05 10:31:28</span>
+            <span class="desktop">2026-12-05 17:50:07</span>
+            <span class="mobile">2026-12-05 17:50:07</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -772,12 +772,12 @@ mjx-container[display="true"] + br {
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>6k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>5.7k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>20 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>19 分钟</span>
         </span>
     
     
@@ -796,11 +796,10 @@ mjx-container[display="true"] + br {
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>前面我们从指令集一直讲到多核处理器，已经知道硬件怎样执行指令、访问数据，以及让多个线程共同工作。不过，还有几个问题没有回答：刚按下电源时，CPU 到哪里找第一条指令？程序需要读键盘、写文件时，谁来控制设备？如果某条指令无法正常执行，流水线又该怎么办？</p>
-<p>这些问题把我们带到了硬件与系统软件的交界处。这一章我们介绍操作系统、启动流程、输入输出，以及中断和异常，理解程序怎样把控制权交给系统，又怎样继续执行。</p>
+			<p>前面几章，我们搭出了 CPU，也让多个线程一起运行了。不过，一台电脑开机以后，最先执行的是什么？程序要读键盘、写文件时，又是谁来操作这些设备？这一章我们介绍操作系统，以及它与硬件之间的中断和异常机制。</p>
 <hr>
-<h2 id="操作系统-Operating-System"><a href="#操作系统-Operating-System" class="headerlink" title="操作系统 Operating System"></a>操作系统 Operating System</h2><h3 id="谁来管理整台计算机？"><a href="#谁来管理整台计算机？" class="headerlink" title="谁来管理整台计算机？"></a>谁来管理整台计算机？</h3><p>一台计算机只运行简单程序时，可以让程序直接控制硬件。多个程序同时运行后，就需要协调 CPU 时间、划分可访问的内存，并安排设备请求，才能让它们各自正常工作。</p>
-<p><strong>操作系统 Operating System，OS</strong> 负责管理资源，并向程序提供受控的使用方式。可以从三个方面理解它的职责：</p>
+<h2 id="操作系统-Operating-System"><a href="#操作系统-Operating-System" class="headerlink" title="操作系统 Operating System"></a>操作系统 Operating System</h2><h3 id="谁来管理整台计算机？"><a href="#谁来管理整台计算机？" class="headerlink" title="谁来管理整台计算机？"></a>谁来管理整台计算机？</h3><p>如果一台机器只跑一个简单程序，可以让这个程序直接操作硬件。但我们平时会同时开浏览器、编辑器和播放器，总得有人安排它们什么时候用 CPU、内存分给谁，以及设备请求先处理哪个。</p>
+<p>这些工作由<strong>操作系统 Operating System，OS</strong> 负责，主要可以分成三类：</p>
 <ul>
 <li><strong>分配资源</strong>：决定哪些线程运行、内存如何分配、设备请求怎样安排。</li>
 <li><strong>保护与隔离</strong>：限制程序能够访问的资源，避免一个程序任意破坏另一个程序或系统本身。</li>
@@ -810,12 +809,12 @@ mjx-container[display="true"] + br {
 <h3 id="内核-Kernel-与用户程序"><a href="#内核-Kernel-与用户程序" class="headerlink" title="内核 Kernel 与用户程序"></a>内核 Kernel 与用户程序</h3><p>操作系统中负责特权资源管理的核心部分叫作<strong>内核 Kernel</strong>。完整的系统还包含服务、工具和桌面环境等组件。本章主要关注内核如何与硬件配合。</p>
 <p>为了实施保护，处理器提供不同的特权等级。用户程序通常在受限制的用户态运行，内核则在具有相应权限的模式下执行。以 RISC-V 为例，常见特权模式包括 U-mode、S-mode 和 M-mode；通用操作系统内核常在 S-mode 运行，M-mode 还可以承载更底层的固件。不同系统的安排会有所不同。</p>
 <p>用户程序通过<strong>系统调用 System Call</strong> 请求系统服务。例如读取文件时，内核会检查权限、确定文件位置，再安排设备访问。</p>
-<p>系统调用会跨越用户态与内核的保护边界，硬件为此提供了受控入口，使程序按规定的位置和权限进入服务代码。后面介绍的 trap 机制就承担了这一作用。</p>
+<p>用户程序需要从规定的入口进入内核，由硬件切换相应权限，然后由内核检查请求。后面会介绍的 trap，就是完成这次转移的机制。</p>
 <hr>
-<h2 id="计算机怎样启动？"><a href="#计算机怎样启动？" class="headerlink" title="计算机怎样启动？"></a>计算机怎样启动？</h2><h3 id="从复位入口开始"><a href="#从复位入口开始" class="headerlink" title="从复位入口开始"></a>从复位入口开始</h3><p>CPU 执行程序需要 PC，但刚开机时还没有操作系统替它设置 PC。因此，处理器与平台需要规定复位后的初始执行环境，让 CPU 从一个已知入口开始取指。</p>
+<h2 id="计算机怎样启动？"><a href="#计算机怎样启动？" class="headerlink" title="计算机怎样启动？"></a>计算机怎样启动？</h2><h3 id="从复位入口开始"><a href="#从复位入口开始" class="headerlink" title="从复位入口开始"></a>从复位入口开始</h3><p>我们知道，CPU 从 PC 指向的位置取指令。但刚按下开机键时，操作系统还没运行，谁来告诉 CPU 第一条指令在哪？处理器与平台会事先规定复位入口，CPU 就从这里开始执行。</p>
 <p>这个入口常常对应 ROM 或 Flash 中的固件 Firmware。固件保存在非易失性存储中，先于操作系统完成必要初始化。复位地址由架构和平台规定，教学示例中的 <code>0x2000</code> 就是一种具体设置。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-06-02_08-35-51.png" alt="Snipaste_2026-06-02_08-35-51"></p>
-<p>上图展示的是一个典型的传统 PC 启动过程。抓住主要交接关系即可：</p>
+<p>上图展示了传统 PC 的启动过程，主要有以下几个步骤：</p>
 <ol>
 <li><strong>固件开始执行</strong>：初始化必要的硬件，选择启动来源。</li>
 <li><strong>引导程序 Bootloader 执行</strong>：准备启动参数，把内核装入适当的内存位置，跳转到内核入口。</li>
@@ -861,7 +860,7 @@ mjx-container[display="true"] + br {
 <p>例如，假设一个教学设备提供 <code>STATUS</code> 和 <code>DATA</code>，状态位 <code>READY</code> 表示有数据可读，那么程序可以表达为：</p>
 <div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">反复读取 STATUS</span><br><span class="line">如果 READY 为 1：</span><br><span class="line">    从 DATA 读取一个数据项</span><br><span class="line">    按设备协议完成后续处理</span><br></pre></td></tr></table></figure></div>
 
-<p>具体寄存器地址、访问宽度和状态清除方法由设备协议规定，所以这里用伪代码表达流程。有些寄存器读一次就消费一个数据项或清除标志，有些需要写入特定值确认；每次访问都应按这些规则安排。</p>
+<p>这里用伪代码，是因为每种设备的寄存器地址、读写宽度和确认方法可能不同。甚至“读一下”本身就会改变设备状态：有的寄存器一读就取走了一个数据项，有的则会清除标志。因此，实际写驱动时还得查设备手册。</p>
 <p>驱动通常使用平台提供的 MMIO 访问函数，并配合必要的内存屏障。C 语言的 <code>volatile</code> 约束部分编译器访问行为，缓存属性由系统配置，硬件顺序与跨线程同步则由相应机制保证。</p>
 <hr>
 <h2 id="轮询-Polling"><a href="#轮询-Polling" class="headerlink" title="轮询 Polling"></a>轮询 Polling</h2><h3 id="主动反复问设备"><a href="#主动反复问设备" class="headerlink" title="主动反复问设备"></a>主动反复问设备</h3><p>CPU 往往比设备完成一次实际操作快得多。发出请求后，数据未必马上准备好，程序需要知道什么时候可以继续。最直接的办法就是<strong>轮询 Polling</strong>：反复读取状态，检查条件是否满足。</p>
@@ -887,7 +886,7 @@ U_{poll} = \frac{rc}{f}
 <p>这个公式只计算所给定的轮询代价，不自动包括收到数据后执行全部业务处理的时间。比较方案时，要先确认统计范围一致。</p>
 <hr>
 <h2 id="中断-Interrupt"><a href="#中断-Interrupt" class="headerlink" title="中断 Interrupt"></a>中断 Interrupt</h2><h3 id="由设备通知-CPU"><a href="#由设备通知-CPU" class="headerlink" title="由设备通知 CPU"></a>由设备通知 CPU</h3><p>如果设备很久才有一次事件，CPU 一直检查就会做很多无效工作。另一种方式是：先安排设备操作，CPU 去执行其它任务，设备需要服务时再通过<strong>中断 Interrupt</strong> 通知处理器。</p>
-<p>中断请求先经过中断控制器汇总、判断优先级并投递。处理器再根据使能、屏蔽和特权状态决定何时接受，因此请求到达与处理程序开始执行之间，通常会有一段延迟。</p>
+<p>设备提出中断请求后，中断控制器会汇总请求并处理优先级，CPU 再检查当前是否允许接受。因而设备发出请求到处理程序开始运行之间，仍然会有延迟。</p>
 <p>我们可以用下面的简化过程理解一次设备中断：</p>
 <ol>
 <li>设备产生事件并提出请求，中断控制逻辑记录或投递它。</li>
@@ -897,9 +896,8 @@ U_{poll} = \frac{rc}{f}
 </ol>
 <p>处理程序还要按设备协议清除或确认中断来源，并按控制器要求通知处理完成。两者的具体顺序由设备和平台规定。</p>
 <h3 id="处理程序的入口在哪里？"><a href="#处理程序的入口在哪里？" class="headerlink" title="处理程序的入口在哪里？"></a>处理程序的入口在哪里？</h3><p>硬件需要知道发生事件后跳到哪里。很多教材用<strong>中断向量表 Interrupt Vector Table</strong> 来描述“根据事件编号找到处理程序”的机制，但不同架构的具体形式并不一样。</p>
-<p>以 RISC-V 为例，陷入目标特权级相关的 <code>mtvec</code> 或 <code>stvec</code> 寄存器指定入口及模式。直接模式下，多种事件可以先进入共同入口，再由软件根据原因分派；在相应的向量模式中，异步中断可以按原因号跳到基址加偏移的位置，同步异常仍进入基址。</p>
-<p>这些设计都完成三项工作：提供受控入口、记录事件原因、分派相应处理程序。读具体架构时，沿着这三步就能找到它的处理路径。</p>
-<h3 id="中断一定比轮询好吗？"><a href="#中断一定比轮询好吗？" class="headerlink" title="中断一定比轮询好吗？"></a>中断一定比轮询好吗？</h3><p>中断减少了空闲时反复检查的成本，但保存状态、进入内核、识别来源和恢复执行也需要时间。事件过于频繁时，每个事件都单独中断，可能产生很大开销。</p>
+<p>以 RISC-V 为例，我们会用到 <code>mtvec</code> 或 <code>stvec</code>，具体取决于陷入哪个特权级。它们保存入口地址及模式：直接模式让不同事件先到同一个入口，再由软件查看原因；向量模式则允许异步中断按原因号跳到“基址加偏移”的位置，同步异常仍从基址进入。</p>
+<h3 id="中断一定比轮询好吗？"><a href="#中断一定比轮询好吗？" class="headerlink" title="中断一定比轮询好吗？"></a>中断一定比轮询好吗？</h3><p>中断省去了反复查询，但处理一次中断也得保存状态、进入内核，再恢复执行。如果设备一直有数据，每收一点就打断一次 CPU，这些额外工作也会相当可观。</p>
 <p>因此，低频事件适合中断通知，高负载场景可能采用轮询、批处理，或者先中断通知、再集中轮询处理的一种混合方式。选择取决于事件频率、响应时间要求、处理代价和系统负载。</p>
 <p>中断负责通知 CPU 设备需要服务，大批数据的搬运还可以交给 DMA 等机制。后面的 I/O 章节会继续介绍这部分。</p>
 <hr>
@@ -936,9 +934,9 @@ U_{poll} = \frac{rc}{f}
 </tbody></table>
 <p>这里的“同步”指事件与某条指令执行有关；上一章 barrier 的“同步”则指线程之间协调进度。异步中断由外部事件发起，CPU 接受它时仍会按规则保存一个可以恢复的执行状态。</p>
 <p><strong>Trap，陷入</strong> 在这里表示处理器因中断或异常把控制权转移到处理代码的过程。不同教材也可能对 trap 使用更窄的定义，因此阅读资料时需要先看术语约定。</p>
-<h3 id="异常不一定是程序彻底出错"><a href="#异常不一定是程序彻底出错" class="headerlink" title="异常不一定是程序彻底出错"></a>异常不一定是程序彻底出错</h3><p>非法操作可能导致程序被终止，但有些异常恰恰是系统正常工作的一部分。系统调用就是主动请求进入系统服务；页故障也可能只是所需页面暂时不在内存，系统准备好页面后，程序便可以继续。</p>
+<h3 id="异常的用途"><a href="#异常的用途" class="headerlink" title="异常的用途"></a>异常的用途</h3><p>非法操作可能导致程序被终止，但有些异常恰恰是系统正常工作的一部分。系统调用就是主动请求进入系统服务；页故障也可能只是所需页面暂时不在内存，系统准备好页面后，程序便可以继续。</p>
 <p>某种运算是否触发异常，由 ISA 规定。例如，RISC-V 基础整数加法遇到有符号溢出时保留结果低位，继续执行；另一些 ISA 的特定算术指令则可能报告溢出异常。</p>
-<h3 id="系统调用与普通函数调用"><a href="#系统调用与普通函数调用" class="headerlink" title="系统调用与普通函数调用"></a>系统调用与普通函数调用</h3><p>普通函数调用通过调用约定保存返回地址、传递参数，并在同一执行权限下转移控制。系统调用则需要通过受控机制进入特权服务。</p>
+<h3 id="系统调用与普通函数调用"><a href="#系统调用与普通函数调用" class="headerlink" title="系统调用与普通函数调用"></a>系统调用与普通函数调用</h3><p>普通函数调用，我们前面已经写过：准备参数、保存返回地址，跳到函数执行即可。系统调用还多了一件事——进入具有更高权限的内核，所以需要专门的受控入口。</p>
 <p>以 RISC-V 上常见的系统调用路径为例，用户代码按操作系统 ABI 准备调用号与参数，再执行 <code>ecall</code>。硬件按 ISA 规则记录异常信息并转到入口，内核随后检查请求、分派服务。ABI 负责参数约定，ISA 提供陷入机制，两者共同完成这次调用。</p>
 <p>库函数可能先在用户态缓冲或检查数据，再调用系统服务。例如，<code>printf</code> 可以先把多个字符放入缓冲区，之后一起输出，系统调用次数便与具体缓冲方式有关。</p>
 <hr>
@@ -950,9 +948,9 @@ U_{poll} = \frac{rc}{f}
 <li><code>mtval</code> 或 <code>stval</code>：按异常类型和实现提供附加信息，例如相关故障地址。</li>
 <li>相应状态寄存器：记录并调整特权与中断使能等状态。</li>
 </ul>
-<p>硬件完成上述记录后，入口代码继续保存将要使用的通用寄存器等上下文，建立运行环境，再调用更高层的处理逻辑。这样，硬件保存的控制信息与软件保存的寄存器共同组成恢复现场。</p>
-<p>如果处理过程中允许嵌套事件，还要防止新的事件覆盖尚未保存的信息。真实内核的入口汇编因此非常谨慎，本章只讨论基本职责划分。</p>
-<h3 id="返回到哪一条指令？"><a href="#返回到哪一条指令？" class="headerlink" title="返回到哪一条指令？"></a>返回到哪一条指令？</h3><p>返回位置取决于事件处理后的下一步工作：</p>
+<p>这些寄存器记下以后，还要由入口代码保存自己将使用的通用寄存器等上下文，再调用后面的处理程序。可以类比前面函数调用时的压栈：处理代码也要用寄存器，总得先把原程序还需要的值保存好。</p>
+<p>若处理程序允许嵌套中断或异常，需要先保存可能被下一次陷入覆盖的寄存器。具体的入口汇编由操作系统和目标架构决定。</p>
+<h3 id="返回到哪一条指令？"><a href="#返回到哪一条指令？" class="headerlink" title="返回到哪一条指令？"></a>返回到哪一条指令？</h3><p>事情处理完了，回哪儿继续？这要看原来的指令是否已经完成：</p>
 <table>
 <thead>
 <tr>
@@ -977,34 +975,34 @@ U_{poll} = \frac{rc}{f}
 <td align="left">可能终止程序或转交其它错误处理机制</td>
 </tr>
 </tbody></table>
-<p>RISC-V 的 <code>ecall</code> 长度为 4 byte，保存的异常 PC 指向它本身。正常完成系统调用后，软件通常将返回 PC 加 4，继续下一条指令。页故障修复后则保留原 PC，重试故障指令。处理其它事件时，返回位置应结合指令语义与长度确定，压缩指令等形式也要纳入考虑。</p>
+<p>例如，<code>ecall</code> 长度为 4 byte，保存的异常 PC 指向它本身。系统调用已经完成后，软件通常把返回 PC 加 4，否则回来又执行一次 <code>ecall</code>，就重复请求了。页故障则相反：那次访存还没完成，修好映射后要回到原 PC 重试。其它情况也按相应指令处理；遇到压缩指令时，指令长度还要另外考虑。</p>
 <p>最后，<code>sret</code>、<code>mret</code> 等特权返回指令恢复执行位置与权限状态；普通函数返回使用的 <code>ret</code> 则按函数调用约定跳回调用者。</p>
 <h3 id="模式切换与线程切换"><a href="#模式切换与线程切换" class="headerlink" title="模式切换与线程切换"></a>模式切换与线程切换</h3><p>中断或系统调用可以只处理当前线程相关事务，然后回到同一个线程。只有在调度需要、当前线程阻塞等情况下，系统才可能切换到另一个线程。</p>
 <p>**特权模式切换改变执行权限，线程上下文切换改变正在运行的线程。**例如，定时器中断让内核检查调度状态，之后可以继续原线程，也可以选择另一个就绪线程；很快完成的系统调用通常直接回到原线程。</p>
 <hr>
-<h2 id="流水线中的精确异常-Precise-Exception"><a href="#流水线中的精确异常-Precise-Exception" class="headerlink" title="流水线中的精确异常 Precise Exception"></a>流水线中的精确异常 Precise Exception</h2><h3 id="多条指令同时在路上，怎么办？"><a href="#多条指令同时在路上，怎么办？" class="headerlink" title="多条指令同时在路上，怎么办？"></a>多条指令同时在路上，怎么办？</h3><p>前面我们讨论流水线与乱序执行时，一次可能有很多条指令处于执行过程中。某条指令遇到异常时，早于它的指令可能还未完成，晚于它的指令却已经算出了结果。</p>
+<h2 id="流水线中的精确异常-Precise-Exception"><a href="#流水线中的精确异常-Precise-Exception" class="headerlink" title="流水线中的精确异常 Precise Exception"></a>流水线中的精确异常 Precise Exception</h2><h3 id="流水线中的异常处理"><a href="#流水线中的异常处理" class="headerlink" title="流水线中的异常处理"></a>流水线中的异常处理</h3><p>前面我们讨论流水线与乱序执行时，一次可能有很多条指令处于执行过程中。某条指令遇到异常时，早于它的指令可能还未完成，晚于它的指令却已经算出了结果。</p>
 <p>如果一检测到异常就立即把任意现场交给软件，内核可能看到一个很难解释的状态：前面几条没完成，后面几条却修改了寄存器，重新执行也不知道该从哪里开始。</p>
-<p><strong>精确异常 Precise Exception</strong> 希望呈现一个清晰的程序顺序边界。对于这里讨论的可重启故障模型：</p>
+<p>内核需要的是一个能够继续执行的状态，所以我们引入<strong>精确异常 Precise Exception</strong>。对于本章讨论的可重启故障，交给内核处理时需要满足：</p>
 <ul>
-<li>早于故障指令的指令已经按顺序完成其架构效果。</li>
+<li>故障指令之前的指令已经完成，结果已经生效。</li>
 <li>故障指令没有提交正常执行结果。</li>
-<li>晚于故障指令的指令没有留下已提交的架构效果。</li>
+<li>故障指令之后的指令尚未提交结果。</li>
 </ul>
-<p>这样，系统软件就可以把现场理解为“程序顺序执行到这里，遇到了这个问题”，而不用知道内部到底有多少级流水线、进行了多少推测。</p>
+<p>这样，内核就可以从故障指令前的状态开始处理，修好后再试一次这条指令。至于 CPU 内部哪些后续指令曾经提前算过，内核无须逐条追查。</p>
 <h3 id="将异常信息带到提交点"><a href="#将异常信息带到提交点" class="headerlink" title="将异常信息带到提交点"></a>将异常信息带到提交点</h3><p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-06-02_09-37-50.png" alt="Snipaste_2026-06-02_09-37-50"></p>
 <p>上图展示的是一种教学流水线方案：取指、译码、执行、访存等阶段都可能发现问题，相关的异常原因和指令 PC 随流水线一起向后传递，直到合适的提交边界统一处理。</p>
 <p>图中的 <code>Overflow</code> 是通用示意，不代表 RISC-V 的普通整数加法会自动产生溢出异常。不同处理器支持哪些异常，应以对应 ISA 为准。</p>
-<p>发现异常的指令需要阻止不应发生的写回或内存修改；处理器还要清除更年轻的指令，把 PC 改到处理入口。对于乱序处理器，可以把异常记录与指令一起保存在重排序缓冲区等结构中，等它到达按程序顺序提交的位置再正式报告。</p>
+<p>处理器会阻止故障指令写回结果或修改内存，清除程序顺序中位于它之后的指令，并将 PC 改为处理入口。乱序处理器可以把异常信息保存在重排序缓冲区中，等该指令轮到提交时再报告。</p>
 <p>这里的重点是：**检测到异常的时间，可以早于向软件报告异常的时间。**提交点也不一定是所有处理器中同一个固定流水级。</p>
-<h3 id="一个顺序边界的例子"><a href="#一个顺序边界的例子" class="headerlink" title="一个顺序边界的例子"></a>一个顺序边界的例子</h3><p>假设程序按下面顺序执行，第二条加载指令发生可修复的页故障：</p>
+<h3 id="精确异常示例"><a href="#精确异常示例" class="headerlink" title="精确异常示例"></a>精确异常示例</h3><p>假设程序按下面顺序执行，第二条加载指令发生可修复的页故障：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">addi t0, x0, 7</span><br><span class="line">lw   t1, 0(a0)</span><br><span class="line">addi t2, x0, 9</span><br></pre></td></tr></table></figure></div>
 
 <p>正式处理第二条指令的故障时，软件看到的现场应停在它之前：第一条已经完成，<code>t0=7</code>；第二条尚未完成；第三条即使提前算出了 9，结果也仍未提交。</p>
-<p>内核修复问题后，可以重新执行第二条，再继续第三条。否则，如果后面的指令包含转账、设备写入等不可随意重复的动作，恢复就会变得很困难。因此，推测执行也必须限制不可撤销的外部副作用。</p>
+<p>内核修复页故障后，可以重新执行第二条，再继续第三条。对于设备写入等难以撤销的操作，处理器还需要限制其推测执行，避免错误路径产生实际的设备操作。</p>
 <p>如果非法指令来自分支预测的错误路径，它会随该路径一起丢弃。等到确认指令确实属于程序执行路径、并到达提交位置后再报告，就能避免把推测中的问题误报给软件。</p>
 <p>精确异常保证的是程序可见的架构状态。推测活动仍可能改变缓存等微架构状态，这些影响与安全性的联系会在后文讨论。</p>
 <hr>
-<h2 id="把整个过程连起来"><a href="#把整个过程连起来" class="headerlink" title="把整个过程连起来"></a>把整个过程连起来</h2><p>最后，用一个输入事件把这章的概念串起来。下面是一条简化的可能路径，具体系统可能采用不同的缓冲和处理安排：</p>
+<h2 id="输入请求的处理过程"><a href="#输入请求的处理过程" class="headerlink" title="输入请求的处理过程"></a>输入请求的处理过程</h2><p>最后，以一个等待输入的程序为例，我们来说明系统调用、中断和调度怎样参与一次设备访问。这里采用阻塞读取和中断通知的方式：</p>
 <ol>
 <li>系统启动时，内核初始化设备驱动与中断入口。</li>
 <li>应用请求读取输入，若暂时没有数据，可以阻塞等待，让 CPU 执行其它工作。</li>
@@ -1012,9 +1010,8 @@ U_{poll} = \frac{rc}{f}
 <li>CPU 进入处理入口，软件读取设备状态与数据，完成必要确认，并安排唤醒等待者。</li>
 <li>调度器在适当时机再次运行该应用，读取请求返回，应用继续处理数据。</li>
 </ol>
-<p>这里同时涉及启动、设备寄存器、系统调用、中断和调度，但它们各自解决不同的问题。输入到达不保证应用立刻运行，中断处理结束也不一定直接返回等待输入的那个线程。</p>
-<p>建议读者用三个问题检查自己的理解：事件是由当前指令触发，还是来自外部？处理后应该重试原指令，还是继续后续指令？硬件必须保存哪些最基本的信息，软件又需要补充保存什么？能回答这几个问题，就比较容易看懂一条完整的陷入与返回路径。</p>
-<p>下一章我们将介绍虚拟内存，进一步解释程序使用的地址如何变成实际内存地址、不同进程怎样隔离，以及本章反复提到的页故障究竟在处理什么。</p>
+<p>设备中断使等待输入的线程重新就绪，之后由调度器安排它运行。因此，数据到达与读取调用返回之间，还可能有一段调度等待。</p>
+<p>下一章我们具体看看页故障是怎么回事。为此要先介绍虚拟内存，解释程序里的地址如何对应到物理内存，以及不同进程怎样各用各的地址空间。</p>
 <hr>
 <p><a href="https://aaaaa114514-1.github.io/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">回到目录</a> </p>
 
@@ -1031,7 +1028,7 @@ U_{poll} = \frac{rc}{f}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 10:31:28
+                    :</strong> 2026-12-05 17:50:07
             </li>
         
         <li>
@@ -1068,6 +1065,18 @@ U_{poll} = \frac{rc}{f}
 		
 		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
 			
+			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+				<a class="prev" rel="prev" href="/2026/12/05/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%E7%B3%BB%E5%88%97/CS110%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%EF%BC%9ACS110_%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84_16/">
+					<span class="left arrow-icon flex justify-center items-center">
+						<i class="fa-solid fa-chevron-left"></i>
+					</span>
+					<span class="title flex justify-center items-center">
+						<span class="post-nav-title-item truncate max-w-48">CS110 计算机体系结构 16 虚拟内存</span>
+						<span class="post-nav-item">上一篇</span>
+					</span>
+				</a>
+			</div>
+			
 			
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/2026/12/02/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%E7%B3%BB%E5%88%97/CS110%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A%EF%BC%9ACS110_%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84_14/">
@@ -1094,7 +1103,7 @@ U_{poll} = \frac{rc}{f}
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">CS110 计算机体系结构 15 操作系统、中断与异常</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F-Operating-System"><span class="nav-text">操作系统 Operating System</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%81%E6%9D%A5%E7%AE%A1%E7%90%86%E6%95%B4%E5%8F%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%EF%BC%9F"><span class="nav-text">谁来管理整台计算机？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E6%A0%B8-Kernel-%E4%B8%8E%E7%94%A8%E6%88%B7%E7%A8%8B%E5%BA%8F"><span class="nav-text">内核 Kernel 与用户程序</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%80%8E%E6%A0%B7%E5%90%AF%E5%8A%A8%EF%BC%9F"><span class="nav-text">计算机怎样启动？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E5%A4%8D%E4%BD%8D%E5%85%A5%E5%8F%A3%E5%BC%80%E5%A7%8B"><span class="nav-text">从复位入口开始</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BIOS-%E4%B8%8E-UEFI"><span class="nav-text">BIOS 与 UEFI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E6%A0%B8%E5%90%AF%E5%8A%A8%E5%90%8E%E4%B8%80%E7%9B%B4%E5%9C%A8%E5%BE%AA%E7%8E%AF%E5%90%97%EF%BC%9F"><span class="nav-text">内核启动后一直在循环吗？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CPU-%E6%80%8E%E6%A0%B7%E4%B8%8E%E8%AE%BE%E5%A4%87%E4%BA%A4%E6%B5%81%EF%BC%9F"><span class="nav-text">CPU 怎样与设备交流？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%BE%E5%A4%87%E6%8E%A7%E5%88%B6%E5%99%A8%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8"><span class="nav-text">设备控制器与寄存器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84-I-O%EF%BC%9AMMIO"><span class="nav-text">内存映射 I&#x2F;O：MMIO</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BD%AE%E8%AF%A2-Polling"><span class="nav-text">轮询 Polling</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E5%8A%A8%E5%8F%8D%E5%A4%8D%E9%97%AE%E8%AE%BE%E5%A4%87"><span class="nav-text">主动反复问设备</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BD%AE%E8%AF%A2%E6%88%90%E6%9C%AC%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F"><span class="nav-text">轮询成本怎么算？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%AD-Interrupt"><span class="nav-text">中断 Interrupt</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%B1%E8%AE%BE%E5%A4%87%E9%80%9A%E7%9F%A5-CPU"><span class="nav-text">由设备通知 CPU</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%84%E7%90%86%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%85%A5%E5%8F%A3%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="nav-text">处理程序的入口在哪里？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%AD%E6%96%AD%E4%B8%80%E5%AE%9A%E6%AF%94%E8%BD%AE%E8%AF%A2%E5%A5%BD%E5%90%97%EF%BC%9F"><span class="nav-text">中断一定比轮询好吗？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%82%E5%B8%B8-Exception-%E4%B8%8E%E9%99%B7%E5%85%A5-Trap"><span class="nav-text">异常 Exception 与陷入 Trap</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%BC%82%E6%AD%A5"><span class="nav-text">同步与异步</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%82%E5%B8%B8%E4%B8%8D%E4%B8%80%E5%AE%9A%E6%98%AF%E7%A8%8B%E5%BA%8F%E5%BD%BB%E5%BA%95%E5%87%BA%E9%94%99"><span class="nav-text">异常不一定是程序彻底出错</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E4%B8%8E%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8"><span class="nav-text">系统调用与普通函数调用</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E6%A0%B7%E4%BF%9D%E5%AD%98%E7%8A%B6%E6%80%81%E5%B9%B6%E8%BF%94%E5%9B%9E%EF%BC%9F"><span class="nav-text">怎样保存状态并返回？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E4%BB%B6%E8%AE%B0%E5%BD%95%E4%BB%80%E4%B9%88%EF%BC%8C%E8%BD%AF%E4%BB%B6%E4%BF%9D%E5%AD%98%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">硬件记录什么，软件保存什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%94%E5%9B%9E%E5%88%B0%E5%93%AA%E4%B8%80%E6%9D%A1%E6%8C%87%E4%BB%A4%EF%BC%9F"><span class="nav-text">返回到哪一条指令？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8D%A2%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%88%87%E6%8D%A2"><span class="nav-text">模式切换与线程切换</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%AD%E7%9A%84%E7%B2%BE%E7%A1%AE%E5%BC%82%E5%B8%B8-Precise-Exception"><span class="nav-text">流水线中的精确异常 Precise Exception</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E6%9D%A1%E6%8C%87%E4%BB%A4%E5%90%8C%E6%97%B6%E5%9C%A8%E8%B7%AF%E4%B8%8A%EF%BC%8C%E6%80%8E%E4%B9%88%E5%8A%9E%EF%BC%9F"><span class="nav-text">多条指令同时在路上，怎么办？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%86%E5%BC%82%E5%B8%B8%E4%BF%A1%E6%81%AF%E5%B8%A6%E5%88%B0%E6%8F%90%E4%BA%A4%E7%82%B9"><span class="nav-text">将异常信息带到提交点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E9%A1%BA%E5%BA%8F%E8%BE%B9%E7%95%8C%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="nav-text">一个顺序边界的例子</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8A%8A%E6%95%B4%E4%B8%AA%E8%BF%87%E7%A8%8B%E8%BF%9E%E8%B5%B7%E6%9D%A5"><span class="nav-text">把整个过程连起来</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F-Operating-System"><span class="nav-text">操作系统 Operating System</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B0%81%E6%9D%A5%E7%AE%A1%E7%90%86%E6%95%B4%E5%8F%B0%E8%AE%A1%E7%AE%97%E6%9C%BA%EF%BC%9F"><span class="nav-text">谁来管理整台计算机？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E6%A0%B8-Kernel-%E4%B8%8E%E7%94%A8%E6%88%B7%E7%A8%8B%E5%BA%8F"><span class="nav-text">内核 Kernel 与用户程序</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%A1%E7%AE%97%E6%9C%BA%E6%80%8E%E6%A0%B7%E5%90%AF%E5%8A%A8%EF%BC%9F"><span class="nav-text">计算机怎样启动？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E5%A4%8D%E4%BD%8D%E5%85%A5%E5%8F%A3%E5%BC%80%E5%A7%8B"><span class="nav-text">从复位入口开始</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BIOS-%E4%B8%8E-UEFI"><span class="nav-text">BIOS 与 UEFI</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E6%A0%B8%E5%90%AF%E5%8A%A8%E5%90%8E%E4%B8%80%E7%9B%B4%E5%9C%A8%E5%BE%AA%E7%8E%AF%E5%90%97%EF%BC%9F"><span class="nav-text">内核启动后一直在循环吗？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CPU-%E6%80%8E%E6%A0%B7%E4%B8%8E%E8%AE%BE%E5%A4%87%E4%BA%A4%E6%B5%81%EF%BC%9F"><span class="nav-text">CPU 怎样与设备交流？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%BE%E5%A4%87%E6%8E%A7%E5%88%B6%E5%99%A8%E4%B8%8E%E5%AF%84%E5%AD%98%E5%99%A8"><span class="nav-text">设备控制器与寄存器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E6%98%A0%E5%B0%84-I-O%EF%BC%9AMMIO"><span class="nav-text">内存映射 I&#x2F;O：MMIO</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BD%AE%E8%AF%A2-Polling"><span class="nav-text">轮询 Polling</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BB%E5%8A%A8%E5%8F%8D%E5%A4%8D%E9%97%AE%E8%AE%BE%E5%A4%87"><span class="nav-text">主动反复问设备</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BD%AE%E8%AF%A2%E6%88%90%E6%9C%AC%E6%80%8E%E4%B9%88%E7%AE%97%EF%BC%9F"><span class="nav-text">轮询成本怎么算？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%AD-Interrupt"><span class="nav-text">中断 Interrupt</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%B1%E8%AE%BE%E5%A4%87%E9%80%9A%E7%9F%A5-CPU"><span class="nav-text">由设备通知 CPU</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%84%E7%90%86%E7%A8%8B%E5%BA%8F%E7%9A%84%E5%85%A5%E5%8F%A3%E5%9C%A8%E5%93%AA%E9%87%8C%EF%BC%9F"><span class="nav-text">处理程序的入口在哪里？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%AD%E6%96%AD%E4%B8%80%E5%AE%9A%E6%AF%94%E8%BD%AE%E8%AF%A2%E5%A5%BD%E5%90%97%EF%BC%9F"><span class="nav-text">中断一定比轮询好吗？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%82%E5%B8%B8-Exception-%E4%B8%8E%E9%99%B7%E5%85%A5-Trap"><span class="nav-text">异常 Exception 与陷入 Trap</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8C%E6%AD%A5%E4%B8%8E%E5%BC%82%E6%AD%A5"><span class="nav-text">同步与异步</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%82%E5%B8%B8%E7%9A%84%E7%94%A8%E9%80%94"><span class="nav-text">异常的用途</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E4%B8%8E%E6%99%AE%E9%80%9A%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8"><span class="nav-text">系统调用与普通函数调用</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%8E%E6%A0%B7%E4%BF%9D%E5%AD%98%E7%8A%B6%E6%80%81%E5%B9%B6%E8%BF%94%E5%9B%9E%EF%BC%9F"><span class="nav-text">怎样保存状态并返回？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AC%E4%BB%B6%E8%AE%B0%E5%BD%95%E4%BB%80%E4%B9%88%EF%BC%8C%E8%BD%AF%E4%BB%B6%E4%BF%9D%E5%AD%98%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">硬件记录什么，软件保存什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%94%E5%9B%9E%E5%88%B0%E5%93%AA%E4%B8%80%E6%9D%A1%E6%8C%87%E4%BB%A4%EF%BC%9F"><span class="nav-text">返回到哪一条指令？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A8%A1%E5%BC%8F%E5%88%87%E6%8D%A2%E4%B8%8E%E7%BA%BF%E7%A8%8B%E5%88%87%E6%8D%A2"><span class="nav-text">模式切换与线程切换</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%AD%E7%9A%84%E7%B2%BE%E7%A1%AE%E5%BC%82%E5%B8%B8-Precise-Exception"><span class="nav-text">流水线中的精确异常 Precise Exception</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%AD%E7%9A%84%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86"><span class="nav-text">流水线中的异常处理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%86%E5%BC%82%E5%B8%B8%E4%BF%A1%E6%81%AF%E5%B8%A6%E5%88%B0%E6%8F%90%E4%BA%A4%E7%82%B9"><span class="nav-text">将异常信息带到提交点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%B2%BE%E7%A1%AE%E5%BC%82%E5%B8%B8%E7%A4%BA%E4%BE%8B"><span class="nav-text">精确异常示例</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BE%93%E5%85%A5%E8%AF%B7%E6%B1%82%E7%9A%84%E5%A4%84%E7%90%86%E8%BF%87%E7%A8%8B"><span class="nav-text">输入请求的处理过程</span></a></li></ol>
 
 	</div>
 </div>
@@ -1121,11 +1130,11 @@ U_{poll} = \frac{rc}{f}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 52 篇文章
+                        共撰写了 53 篇文章
                     </span>
                     
                         <span>
-                            共 142.9k 字
+                            共 146.8k 字
                         </span>
                     
                 </p>
