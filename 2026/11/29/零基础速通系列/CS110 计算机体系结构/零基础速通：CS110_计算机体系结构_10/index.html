@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-11-29T09:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T09:50:07.962Z">
+<meta property="article:modified_time" content="2026-12-06T07:43:29.099Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">54</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">55</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 17:50:07</span>
-            <span class="mobile">2026-12-05 17:50:07</span>
+            <span class="desktop">2026-12-06 15:43:29</span>
+            <span class="mobile">2026-12-06 15:43:29</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -799,8 +799,8 @@ mjx-container[display="true"] + br {
 			<p>在上一章中，我们把一个单周期 CPU 改造成了流水线 CPU，让不同指令的不同阶段同时执行。理想情况下，流水线填满后，每个周期都能完成一条指令，平均每条指令需要的周期数 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 接近 1。</p>
 <p>上一章解决了不同阶段同时工作的问题，接下来我们再往前走一步：如果多准备一些执行单元，能不能让同一个周期里有两条指令开始执行？这就是本章要介绍的多发射 Multi-issue。</p>
 <hr>
-<h2 id="从单发射到多发射"><a href="#从单发射到多发射" class="headerlink" title="从单发射到多发射"></a>从单发射到多发射</h2><p>之前讨论的 CPU，每个周期最多向执行通路送入一条新指令，这被称为<strong>单发射 Single-issue</strong>。如果允许每个周期送入多条指令，就是<strong>多发射 Multi-issue</strong>。这里的“发射”可以先理解为把指令安排到对应的执行通路中，让它开始后续的执行过程。</p>
-<p>比如，整数运算单元正在做加法时，加载存储单元可以同时读取另一份数据。不过，得先看看这两条指令有没有依赖；若加载地址还等着加法算出来，硬件再空闲也只能等一等。</p>
+<h2 id="从单发射到多发射"><a href="#从单发射到多发射" class="headerlink" title="从单发射到多发射"></a>从单发射到多发射</h2><p>我们之前讨论的 CPU，每个周期最多向执行通路送入一条新指令，这被称为<strong>单发射 Single-issue</strong>。如果允许每个周期送入多条指令，就是<strong>多发射 Multi-issue</strong>。这里的“发射”可以先理解为把指令安排到对应的执行通路中，让它开始后续的执行过程。</p>
+<p>比如，整数运算单元正在做加法时，加载存储单元可以同时读取另一份数据。不过，我们得先看看这两条指令有没有依赖；若加载地址还等着加法算出来，硬件再空闲也只能等一等。</p>
 <p>这里增加的是<strong>一个核心内部的执行能力</strong>，多核则是增加核心数量。两者可以一起使用：每个核心都支持多发射，多个核心又各自运行程序。后面介绍的 SIMD 和多线程，也可以继续加在这些设计上。</p>
 <h3 id="CPI-可以小于-1-吗？"><a href="#CPI-可以小于-1-吗？" class="headerlink" title="CPI 可以小于 1 吗？"></a>CPI 可以小于 1 吗？</h3><p>可以。<mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 是执行程序的总周期数除以实际完成的指令数。理想情况下，如果每周期完成两条指令，平均每条指令占用的时间就是半个周期，即 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2011 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI = 0.5"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg><mjx-break size="4"> </mjx-break><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="5.28ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 2333.8 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI = 0.5"><g data-mml-node="mo" data-latex="="><path data-c="3D" d="M698 367L80 367C64 367 56 359 56 344C56 329 64 321 80 321L698 321C714 321 722 329 722 344C722 356 711 367 698 367M698 179L80 179C64 179 56 171 56 156C56 141 64 133 80 133L698 133C714 133 722 141 722 156C722 169 711 179 698 179Z"></path></g><g data-mml-node="mn" data-latex="0.5" transform="translate(1055.8,0)"><path data-c="30" d="M249-22C390-22 460 92 460 320C460 473 428 575 365 625C330 652 291 666 250 666C109 666 39 551 39 320C39 136 88-22 249-22M361 524C368 489 371 425 371 332C371 240 367 172 360 128C347 48 310 8 249 8C226 8 203 17 182 34C155 57 139 104 132 176C129 201 128 253 128 332C128 419 131 480 136 513C145 568 163 603 191 618C213 630 232 636 249 636C314 636 350 583 361 524Z"></path><path data-c="2E" d="M192 53C192 82 168 106 139 106C110 106 86 82 86 53C86 24 110 0 139 0C168 0 192 24 192 53Z" transform="translate(500,0)"></path><path data-c="35" d="M118 315C123 315 129 319 134 326C164 371 205 393 257 393C292 393 319 373 337 332C348 305 354 264 354 209C354 146 346 102 331 76C306 35 272 14 229 14C162 14 109 62 91 114C94 113 96 114 100 114C130 114 155 137 155 167C155 198 130 219 100 219C65 219 50 200 50 163C50 63 131-22 231-22C292-22 344 0 386 44C428 88 449 141 449 202C449 260 432 310 398 353C361 400 315 423 259 423C212 423 171 408 138 378L138 556C165 548 191 544 218 544C264 544 304 555 338 578C369 597 390 616 402 634C408 642 411 648 411 651C411 661 406 666 396 666C341 645 294 634 256 634C211 634 168 643 127 662C122 664 118 665 114 665C105 665 100 656 100 637L100 345C100 324 100 315 118 315Z" transform="translate(778,0)"></path></g></g></g></svg></mjx-container>。</p>
 <p>有时我们也会使用它的倒数 <strong>IPC，Instructions Per Cycle</strong>，表示平均每个周期完成的指令数。在统计同一段执行过程时，有：</p>
@@ -820,12 +820,12 @@ IPC = \frac{1}{CPI}
 <p>我们沿着两条线分别看：运算通路在 EX 中完成计算后，可以进入 WB 写回；访存通路则在 EX 中计算地址，经过 MEM 读写数据内存，再按需要写回寄存器。这里运算通路省去了 MEM 阶段，与上一章统一经过五个阶段的实现有所不同。<strong>CPU 的流水线并不只有一种设计，分析时应该以题目给出的结构为准。</strong></p>
 <p>这样，一条指令做加法时，另一条可以同时计算访存地址、读取内存。配套的寄存器组需要支持更多读写请求，写回部分也要接收不同通路同时产生的结果，因此多发射需要整条数据通路一起配合。</p>
 <p>两条通路之间也可能存在数据依赖。例如，运算结果可能马上被用作访存地址，加载结果也可能马上被 ALU 使用。因此，数据前推需要扩展到不同通路之间；结果一旦产生，就可以送给后续指令。</p>
-<h3 id="两条指令能不能一起发射？"><a href="#两条指令能不能一起发射？" class="headerlink" title="两条指令能不能一起发射？"></a>两条指令能不能一起发射？</h3><p>对于上面这个“一条运算通路 + 一条访存通路”的简单双发射设计，先看两条互不依赖的指令：</p>
+<h3 id="两条指令能不能一起发射？"><a href="#两条指令能不能一起发射？" class="headerlink" title="两条指令能不能一起发射？"></a>两条指令能不能一起发射？</h3><p>对于上面这个“一条运算通路 + 一条访存通路”的简单双发射设计，我们先看两条互不依赖的指令：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">add t0, t1, t2</span><br><span class="line">lw t3, 0(a0)</span><br></pre></td></tr></table></figure></div>
 
 <p>一条使用运算通路，一条使用访存通路，而且第二条不需要第一条的结果，因此在其它条件满足时，它们可以同时发射。</p>
 <p>如果把它们换成两条 <code>add</code>，即使没有数据依赖，也不能在这个设计里同时进入运算通路，因为我们只准备了一份对应的执行资源。这就是上一章的结构冲突。</p>
-<p>再考虑下面这组指令：</p>
+<p>我们再考虑下面这组指令：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">add t0, t1, t2</span><br><span class="line">lw t3, 0(t0)</span><br></pre></td></tr></table></figure></div>
 
 <p>虽然指令类型正好是一条运算、一条访存，但是 <code>lw</code> 需要使用 <code>add</code> 算出的新 <code>t0</code> 来生成地址。在这里的简单设计中，两者不能同时进入各自的 EX 阶段，否则 <code>lw</code> 会使用错误的地址。我们需要先让 <code>add</code> 产生结果，再通过前推或写回来提供这个值。</p>
@@ -842,19 +842,19 @@ IPC = \frac{1}{CPI}
 
 <p>这样，循环次数变成了 500 次。对数组元素的有效操作数量没有减少，但是更新循环变量、判断是否继续循环的次数减少了；更重要的是，对两个不同数组元素的操作可以交错安排。</p>
 <p>**步长改为 <code>i -= 2</code> 后，循环体也要完成原来两次迭代的工作。**这里 1000 恰好是偶数，可以每次处理两个元素；若元素数量除以展开倍数还有余数，则需要另行处理尾部，保证每个元素都恰好被访问一次。</p>
-<h3 id="展开之后如何调度"><a href="#展开之后如何调度" class="headerlink" title="展开之后如何调度"></a>展开之后如何调度</h3><p>接下来，我们把这个思路放到 RISC-V 里看。为了让偏移量直观一些，下面改为从低地址向高地址处理一段数组：假设 <code>a0</code> 指向第一个待处理元素，<code>a1</code> 指向待处理范围末尾的下一个位置，范围非空，元素数为偶数，每个元素占 4 byte，并且加一不会触发有符号溢出。</p>
-<p>先把两次迭代直接放在一起，得到下面这段循环：</p>
+<h3 id="展开之后如何调度"><a href="#展开之后如何调度" class="headerlink" title="展开之后如何调度"></a>展开之后如何调度</h3><p>接下来，我们把这个思路放到 RISC-V 里看。为了让偏移量直观一些，下面我们改为从低地址向高地址处理一段数组：假设 <code>a0</code> 指向第一个待处理元素，<code>a1</code> 指向待处理范围末尾的下一个位置，范围非空，元素数为偶数，每个元素占 4 byte，并且加一不会触发有符号溢出。</p>
+<p>我们先把两次迭代直接放在一起，得到下面这段循环：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">.Lloop:</span><br><span class="line">    lw t0, 0(a0)</span><br><span class="line">    addi t0, t0, 1</span><br><span class="line">    sw t0, 0(a0)</span><br><span class="line">    lw t1, 4(a0)</span><br><span class="line">    addi t1, t1, 1</span><br><span class="line">    sw t1, 4(a0)</span><br><span class="line">    addi a0, a0, 8</span><br><span class="line">    bne a0, a1, .Lloop</span><br></pre></td></tr></table></figure></div>
 
 <p>这里，第一组指令使用 <code>t0</code> 保存第一个元素，第二组使用 <code>t1</code> 保存第二个元素。如果两组都使用 <code>t0</code>，把第二次加载提前就会覆盖第一次加载的结果，因此，<strong>展开之后需要为同时保留的中间结果分配不同的寄存器</strong>。</p>
-<p>现在我们根据两条通路的特点，把指令重新排一下。为了明确计算条件，下面假设：</p>
+<p>现在我们根据两条通路的特点，把指令重新排一下。为了明确计算条件，我们作如下假设：</p>
 <ul>
 <li>每周期最多发射一条运算或分支指令，以及一条访存指令。</li>
 <li>同一周期发射的指令不能使用彼此新产生的结果，源操作数按这一组指令执行前的状态取得。</li>
 <li>加载结果最早供隔一个发射周期的运算指令使用，也就是紧跟加载的使用者需要留出一个周期的间隔。</li>
 <li>有足够的前推路径，让运算结果能供下一发射周期的存储指令使用，也能让更新后的 <code>a0</code> 供下一发射周期的分支指令使用。</li>
 </ul>
-<p>在这些条件下，可以安排为：</p>
+<p>在这些条件下，我们可以安排为：</p>
 <table>
 <thead>
 <tr>
@@ -917,13 +917,13 @@ IPC = \frac{1}{CPI}
 <p>代价也很直观：硬件要不断检查依赖、选择指令、传递结果，还要处理发生冲突或预测失败的情况。发射宽度越大，能够同时比较和选择的指令越多，这部分电路往往也越复杂。</p>
 <hr>
 <h2 id="乱序执行-Out-of-Order-Execution"><a href="#乱序执行-Out-of-Order-Execution" class="headerlink" title="乱序执行 Out-of-Order Execution"></a>乱序执行 Out-of-Order Execution</h2><p>还有一种情况值得考虑：前面的指令在等数据，后面的指令却已经准备好了。能否先执行后面的？</p>
-<p>考虑下面这段代码：</p>
+<p>我们来看下面这段代码：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">lw t0, 0(a0)</span><br><span class="line">add t1, t0, t2</span><br><span class="line">add t3, t4, t5</span><br></pre></td></tr></table></figure></div>
 
 <p>第二条指令必须等待第一条加载的结果，但是第三条不依赖前两条。如果加载需要等待较长时间，而第三条需要的 <code>t4</code>、<code>t5</code> 已经准备好，整数 ALU 也正好空闲，那么让第三条先算，就能避免执行单元一直等着。</p>
 <p>这种让后面的就绪指令先执行的方式，称为<strong>乱序执行 Out-of-Order Execution，简称 OoO</strong>。硬件根据操作数是否就绪来选择指令：第三条可以先算，第二条仍要等待第一条产生新的 <code>t0</code>。</p>
 <p>多发射规定每周期可以发射多条指令，乱序执行则允许后面的就绪指令先执行。处理器可以采用按序多发射，也可以同时支持这两种功能。</p>
-<h3 id="执行完成与按序提交"><a href="#执行完成与按序提交" class="headerlink" title="执行完成与按序提交"></a>执行完成与按序提交</h3><p>再看上面的例子。如果第三条 <code>add</code> 已算完，第一条 <code>lw</code> 却因非法地址触发异常，系统需要保留“执行到第一条时出错”的现场。第三条提前算出的结果应暂存起来，等前面的指令正常完成后再生效。</p>
+<h3 id="执行完成与按序提交"><a href="#执行完成与按序提交" class="headerlink" title="执行完成与按序提交"></a>执行完成与按序提交</h3><p>我们再看上面的例子。如果第三条 <code>add</code> 已算完，第一条 <code>lw</code> 却因非法地址触发异常，系统需要保留“执行到第一条时出错”的现场。第三条提前算出的结果应暂存起来，等前面的指令正常完成后再生效。</p>
 <p>因此，乱序处理器通常把“算完了”和“结果正式生效”分开处理，后者叫作<strong>提交 Commit</strong>。指令可以提前计算，但仍按程序顺序提交。图中最下方的 <strong>Commit Unit with Reorder Buffer</strong> 就负责这部分工作，其中的<strong>重排序缓冲区 Reorder Buffer，ROB</strong> 按原程序顺序记录尚未提交的指令和相关状态。</p>
 <p>如果前面的指令都已经正常完成，后面的结果就可以依次提交；如果发现异常或者分支预测错误，则取消不应该生效的后续结果。这样，内部可以尽可能并行，程序看到的结果仍然符合原来的执行顺序。</p>
 <p>乱序执行还需要处理 WAR、WAW。现代处理器常用<strong>寄存器重命名 Register Renaming</strong>，把程序中重复使用的寄存器名映射到不同的内部存储位置，消除一部分由名字复用造成的依赖。RAW 则涉及真正的数据传递，后续指令仍要等待前一条的结果。具体实现较复杂，这里先理解重命名与等待各自处理哪类依赖。</p>
@@ -947,7 +947,7 @@ IPC = \frac{1}{CPI}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 17:50:07
+                    :</strong> 2026-12-06 15:43:29
             </li>
         
         <li>
@@ -1049,11 +1049,11 @@ IPC = \frac{1}{CPI}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 54 篇文章
+                        共撰写了 55 篇文章
                     </span>
                     
                         <span>
-                            共 154.5k 字
+                            共 156.1k 字
                         </span>
                     
                 </p>

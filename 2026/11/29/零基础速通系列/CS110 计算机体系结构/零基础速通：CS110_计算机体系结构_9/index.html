@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-11-29T08:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T09:50:07.962Z">
+<meta property="article:modified_time" content="2026-12-06T07:43:29.098Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">54</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">55</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 17:50:07</span>
-            <span class="mobile">2026-12-05 17:50:07</span>
+            <span class="desktop">2026-12-06 15:43:29</span>
+            <span class="mobile">2026-12-06 15:43:29</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -819,7 +819,7 @@ mjx-container[display="true"] + br {
 <li><strong>MEM</strong>：访存 Memory Access，按需要从数据内存中读出值或向其中写入值。</li>
 <li><strong>WB</strong>：写回 Write Back，按需要把结果写回寄存器组。</li>
 </ul>
-<p>接下来，让不同指令错开一个周期进入这些阶段，就得到了如下的五级流水线：</p>
+<p>接下来，我们让不同指令错开一个周期进入这些阶段，就得到了如下的五级流水线：</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-14_09-24-33.png" alt="Snipaste_2026-04-14_09-24-33"></p>
 <p>我们横着看，第一条指令依然是从 IF 一路走到 WB，第二条、第三条也是如此；但是竖着看，在第三个周期中，第一条指令正在 EX 阶段使用 ALU，第二条指令正在 ID 阶段读取寄存器，第三条指令正在 IF 阶段读取指令。这些工作使用的是不同的硬件，因此可以同时进行。</p>
 <p>理想情况下，从第五个周期开始，每个周期都有一条指令完成。因此，<strong>流水线提高了单位时间内完成指令的数量，也就是吞吐率 Throughput</strong>。每条指令仍要依次走完五个阶段，只是不同指令的执行过程重叠了。</p>
@@ -831,7 +831,7 @@ mjx-container[display="true"] + br {
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-14_09-47-13.png" alt="Snipaste_2026-04-14_09-47-13"></p>
 <p>上图的连线虽然多了不少，主体仍然是上一章的数据通路。我们拿 <code>add</code> 对照着看：操作数从 <code>ID/EX</code> 送入 ALU，结果经过 <code>EX/MEM</code>、<code>MEM/WB</code>，最后写回寄存器组。目标寄存器编号 <code>rd</code> 也跟着往后传，否则到了写回时，就只剩一个不知道该存到哪里的结果了。</p>
 <p>另外，还记得上一章中 R-Type 不需要访问数据内存吗？在这里，它经过 MEM 阶段时，只把运算结果通过流水线寄存器继续向后传递。<code>sw</code> 到达 WB 阶段时，也只需关闭寄存器写入。<strong>这个简单设计让所有指令按统一的五级节奏前进，在用不到的阶段关闭相应功能。</strong></p>
-<h3 id="流水线的性能"><a href="#流水线的性能" class="headerlink" title="流水线的性能"></a>流水线的性能</h3><p>现在我们来计算一下，这样的改进到底能快多少。暂时忽略流水线寄存器的开销，并假设各阶段可以正常同时工作，没有额外等待。</p>
+<h3 id="流水线的性能"><a href="#流水线的性能" class="headerlink" title="流水线的性能"></a>流水线的性能</h3><p>现在我们来计算一下，这样的改进到底能快多少。我们暂时忽略流水线寄存器的开销，并假设各阶段可以正常同时工作，没有额外等待。</p>
 <p>对于上一章的单周期 CPU，一个周期必须容得下最长的指令执行路径；在这里，以经过全部五个阶段的加载指令为例，最小时钟周期为：</p>
 <p><mjx-container class="MathJax" jax="SVG" overflow="overflow" display="true"><svg style="vertical-align: -0.667ex;" xmlns="http://www.w3.org/2000/svg" width="39.019ex" height="2.199ex" role="img" focusable="false" viewBox="0 -677 17246.3 972"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="
 T_{single} = t_{IF} + t_{ID} + t_{EX} + t_{MEM} + t_{WB}
@@ -853,7 +853,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <h3 id="结构冲突-Structural-Hazard"><a href="#结构冲突-Structural-Hazard" class="headerlink" title="结构冲突 Structural Hazard"></a>结构冲突 Structural Hazard</h3><p>结构冲突，就是同一个周期里，有多条指令想使用同一份硬件，而硬件又无法同时满足这些要求。</p>
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-16_08-36-55.png" alt="Snipaste_2026-04-16_08-36-55"></p>
 <p>图中红叉对应第四个周期：第一条指令在 MEM 阶段访问数据内存，第四条指令在 IF 阶段读取指令。如果两者共用一个只能处理一次访问的端口，就会发生冲突。上一章把 Imem 和 Dmem 分开，就是为了支持这两次同时发生的访问。</p>
-<p>再看黑叉：第五个周期里，第一条指令在 WB 阶段写寄存器组，第四条指令在 ID 阶段读寄存器组。这里常用的解决方法是让寄存器组在<strong>前半个周期写入，后半个周期读出</strong>，这样既能错开操作，也允许后面的指令在同一周期读到刚写入的值。这也就是前面几张图里，寄存器组总有一半被涂成蓝色的原因。</p>
+<p>我们再看黑叉：第五个周期里，第一条指令在 WB 阶段写寄存器组，第四条指令在 ID 阶段读寄存器组。这里常用的解决方法是让寄存器组在<strong>前半个周期写入，后半个周期读出</strong>，这样既能错开操作，也允许后面的指令在同一周期读到刚写入的值。这也就是前面几张图里，寄存器组总有一半被涂成蓝色的原因。</p>
 <p>所以，结构冲突最直接的解决方法是修改硬件，提供足够的访问能力。如果硬件实在无法支持，就只能让其中一条指令等一等。这样的等待被称为停顿 Stall，它会让后面的某一级暂时没有有效指令可做，形成一个<strong>气泡 Bubble</strong>。气泡的效果类似于一条什么也不做的 <code>nop</code> 指令，不过它也可以由硬件关闭相应的写入控制信号来实现，不一定真的需要在代码中写一条 <code>nop</code>。</p>
 <p>停顿时，等待中的指令留在原地，更早进入流水线、能够继续执行的指令仍然向后推进。等待留下的气泡会减少这段时间内完成的指令数，使实际 <mjx-container class="MathJax" jax="SVG" overflow="overflow"><svg style="vertical-align: -0.05ex;" xmlns="http://www.w3.org/2000/svg" width="4.55ex" height="1.645ex" role="img" focusable="false" viewBox="0 -705 2011 727"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math" data-latex="CPI"><g data-mml-node="mi" data-latex="C"><path data-c="1D436" d="M148 218C148 346 204 476 267 548C318 607 406 666 505 666C609 666 660 587 660 479C660 470 657 438 657 429C657 420 663 415 676 415C681 415 685 416 688 417C693 424 696 431 698 438L760 691C760 700 755 705 745 705C741 705 735 701 727 692L662 619C623 676 568 705 497 705C442 705 388 692 333 667C222 615 141 533 89 421C63 366 50 310 50 253C50 173 75 108 126 56C177 4 242-22 322-22C401-22 473 7 538 64C565 87 588 115 607 146C634 191 648 222 648 241C648 250 643 255 632 255C623 255 618 251 616 242C595 177 562 125 517 88C460 41 400 17 338 17C218 17 148 98 148 218Z"></path></g><g data-mml-node="mi" data-latex="P" transform="translate(760,0)"><path data-c="1D443" d="M555 683L235 683C212 683 201 682 201 660C201 649 212 644 234 644C254 644 294 647 294 631C294 629 293 623 290 613L158 82C152 60 142 47 128 42C121 40 103 39 72 39C50 39 40 37 40 16C40 5 46 0 59 0L184 3L248 2C259 2 299 0 312 0C328 0 336 8 336 24C336 34 325 39 304 39C264 39 244 43 244 52C244 52 245 55 247 68L307 312L472 312C537 312 599 332 657 371C722 414 754 467 754 530C754 629 660 683 555 683M524 644C611 644 654 614 654 554C654 498 626 423 597 397C559 363 509 346 447 346L313 346L379 610C387 644 387 644 429 644Z"></path></g><g data-mml-node="mi" data-latex="I" transform="translate(1514,0)"><path data-c="1D43C" d="M497 667C497 678 491 683 478 683L349 680L218 683C202 684 194 676 194 659C194 649 205 644 226 644C269 644 290 639 290 630C290 625 289 620 288 615L155 82C150 60 140 47 125 42C118 40 100 39 69 39C44 39 34 38 34 15C34 5 40 0 53 0L181 3L313 0C329-1 337 7 337 23C337 39 325 39 303 39C264 39 240 37 240 53C240 58 241 65 244 75L376 602C381 623 391 636 406 641C413 643 431 644 462 644C486 644 497 645 497 667Z"></path></g></g></g></svg></mjx-container> 增大。</p>
 <h3 id="数据冲突-Data-Hazard"><a href="#数据冲突-Data-Hazard" class="headerlink" title="数据冲突 Data Hazard"></a>数据冲突 Data Hazard</h3><p>硬件够用以后，数据也得及时准备好。看看下面三条指令，第三条就需要用到前两条的结果：</p>
@@ -869,7 +869,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
 <p><img lazyload="" src="/images/loading.svg" data-src="/images/CS110/Snipaste_2026-04-16_08-54-38.png" alt="Snipaste_2026-04-16_08-54-38"></p>
 <p>具体地说，ALU 的操作数可以来自 <code>ID/EX</code> 流水线寄存器中的正常输入，也可以来自 <code>EX/MEM</code> 或 <code>MEM/WB</code> 流水线寄存器中保存的前面指令的结果。这里新增的 <code>op1_src</code>、<code>op2_src</code> 控制信号，就是用来选择这些来源的。（上图英文说明中，正常输入来源写成了 <code>EX/MEM</code>，此处应为 <code>ID/EX</code>，读者注意区分。）</p>
 <p>控制器会比较当前指令的 <code>rs1</code>、<code>rs2</code> 和前面指令的 <code>rd</code>，检查是不是同一个寄存器。当然，前面的指令得确实有写寄存器的操作，而且目标不是 <code>x0</code>——零寄存器的值始终是 0。若两条前序指令都写同一个寄存器，就选程序顺序中离当前指令更近的结果。</p>
-<p>回到刚才三条 <code>add</code> 的例子：第三条指令在第五个周期进入 EX 时，第一条的结果已经到了 <code>MEM/WB</code>，第二条的结果已经到了 <code>EX/MEM</code>。把这两份结果分别送到 ALU 的两个输入，就不需要等它们全部写回寄存器组了。</p>
+<p>我们回到刚才三条 <code>add</code> 的例子：第三条指令在第五个周期进入 EX 时，第一条的结果已经到了 <code>MEM/WB</code>，第二条的结果已经到了 <code>EX/MEM</code>。把这两份结果分别送到 ALU 的两个输入，就不需要等它们全部写回寄存器组了。</p>
 <h4 id="Load-Type-RAW"><a href="#Load-Type-RAW" class="headerlink" title="Load Type RAW"></a>Load Type RAW</h4><p>加载指令的结果产生得更晚，需要单独考虑。把前面的运算指令换成加载指令：</p>
 <div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">lw x1, 0(x3)</span><br><span class="line">add x7, x1, x4</span><br></pre></td></tr></table></figure></div>
 
@@ -930,7 +930,7 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 17:50:07
+                    :</strong> 2026-12-06 15:43:29
             </li>
         
         <li>
@@ -1032,11 +1032,11 @@ T_{pipe} = \max{t_{IF}, t_{ID}, t_{EX}, t_{MEM}, t_{WB}}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 54 篇文章
+                        共撰写了 55 篇文章
                     </span>
                     
                         <span>
-                            共 154.5k 字
+                            共 156.1k 字
                         </span>
                     
                 </p>

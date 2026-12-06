@@ -140,7 +140,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://aaaaa114514-1.github.io/images/redefine-og.webp">
 <meta property="article:published_time" content="2026-12-03T09:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-05T09:50:07.965Z">
+<meta property="article:modified_time" content="2026-12-06T07:43:29.102Z">
 <meta property="article:author" content="aaaaa">
 <meta property="article:tag" content="0_Start_Learning">
 <meta name="twitter:card" content="summary">
@@ -672,7 +672,7 @@ mjx-container[display="true"] + br {
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">54</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">55</div>
         <div class="label text-third-text-color text-sm">文章</div>
     </a>
 </div>
@@ -723,8 +723,8 @@ mjx-container[display="true"] + br {
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-05 17:50:07</span>
-            <span class="mobile">2026-12-05 17:50:07</span>
+            <span class="desktop">2026-12-06 15:43:29</span>
+            <span class="mobile">2026-12-06 15:43:29</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -857,7 +857,7 @@ mjx-container[display="true"] + br {
 <p>实际设备可以更复杂，但“发命令、看状态、交换数据”这几个动作很常见。操作系统中的<strong>驱动程序 Driver</strong> 了解具体设备协议，再向上提供统一的服务。</p>
 <h3 id="内存映射-I-O：MMIO"><a href="#内存映射-I-O：MMIO" class="headerlink" title="内存映射 I/O：MMIO"></a>内存映射 I/O：MMIO</h3><p><strong>Memory-Mapped I/O，MMIO，内存映射输入输出</strong> 为设备寄存器分配一段地址范围。CPU 对这些地址执行加载或存储，互连就把请求送到对应设备。</p>
 <p>这里的“映射”由地址译码完成：地址落在设备范围内，就按设备访问处理。系统还会为这段地址配置相应权限与内存属性，例如按平台要求采用非缓存访问，使读写真正到达设备。</p>
-<p>例如，假设一个教学设备提供 <code>STATUS</code> 和 <code>DATA</code>，状态位 <code>READY</code> 表示有数据可读，那么程序可以表达为：</p>
+<p>例如，假设一个教学设备提供 <code>STATUS</code> 和 <code>DATA</code>，状态位 <code>READY</code> 表示有数据可读，那么我们可以把程序写成下面的形式：</p>
 <div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">反复读取 STATUS</span><br><span class="line">如果 READY 为 1：</span><br><span class="line">    从 DATA 读取一个数据项</span><br><span class="line">    按设备协议完成后续处理</span><br></pre></td></tr></table></figure></div>
 
 <p>这里用伪代码，是因为每种设备的寄存器地址、读写宽度和确认方法可能不同。甚至“读一下”本身就会改变设备状态：有的寄存器一读就取走了一个数据项，有的则会清除标志。因此，实际写驱动时还得查设备手册。</p>
@@ -1011,7 +1011,7 @@ U_{poll} = \frac{rc}{f}
 <li>调度器在适当时机再次运行该应用，读取请求返回，应用继续处理数据。</li>
 </ol>
 <p>设备中断使等待输入的线程重新就绪，之后由调度器安排它运行。因此，数据到达与读取调用返回之间，还可能有一段调度等待。</p>
-<p>下一章我们具体看看页故障是怎么回事。为此要先介绍虚拟内存，解释程序里的地址如何对应到物理内存，以及不同进程怎样各用各的地址空间。</p>
+<p>下一章我们具体看看页故障是怎么回事。为此，我们要先介绍虚拟内存，解释程序里的地址如何对应到物理内存，以及不同进程怎样各用各的地址空间。</p>
 <hr>
 <p><a href="https://aaaaa114514-1.github.io/categories/%E9%9B%B6%E5%9F%BA%E7%A1%80%E9%80%9F%E9%80%9A/CS110-%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/">回到目录</a> </p>
 
@@ -1028,7 +1028,7 @@ U_{poll} = \frac{rc}{f}
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-05 17:50:07
+                    :</strong> 2026-12-06 15:43:29
             </li>
         
         <li>
@@ -1130,11 +1130,11 @@ U_{poll} = \frac{rc}{f}
                 
                 <p class="post-count space-x-0.5">
                     <span>
-                        共撰写了 54 篇文章
+                        共撰写了 55 篇文章
                     </span>
                     
                         <span>
-                            共 154.5k 字
+                            共 156.1k 字
                         </span>
                     
                 </p>
